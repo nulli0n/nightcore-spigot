@@ -15,6 +15,7 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.nightcore.bridge.chat.UniversalChatEventHandler;
@@ -32,6 +33,7 @@ import su.nightexpress.nightcore.ui.dialog.wrap.DialogRegistry;
 import su.nightexpress.nightcore.ui.inventory.MenuRegistry;
 import su.nightexpress.nightcore.util.wrapper.UniTask;
 
+@NullMarked
 public interface NightCorePlugin extends Plugin {
 
     void enable();
@@ -44,25 +46,25 @@ public interface NightCorePlugin extends Plugin {
     NightPluginCommand getBaseCommand();
 
     @Override
-    @NonNull
     FileConfig getConfig();
 
     @Deprecated
-    @NonNull
     FileConfig getLang();
 
-    @NonNull
     PluginDetails getDetails();
 
     Path dataPath();
 
     void registerPermissions(PermissionNamespace namespace);
 
-    void extractResources(@NonNull String jarPath);
+    void extractResources(String jarPath);
 
-    void extractResources(@NonNull String jarParh, @NonNull String toPath);
+    @Deprecated
+    void extractResources(String jarParh, String toPath);
 
-    void injectLang(@NonNull Class<? extends LangContainer> langClass);
+    void extractResources(String jarParh, Path destinationPath);
+
+    void injectLang(Class<? extends LangContainer> langClass);
 
     /**
      * Saves and loads {@link LangElement} objects from the provided {@link LangContainer} object into the lang config
@@ -75,145 +77,145 @@ public interface NightCorePlugin extends Plugin {
      * @param langContainer LangContainer object with some LangElement fields defined.
      * @see NightPlugin#registerLang(Class)
      */
-    void injectLang(@NonNull LangContainer langContainer);
+    void injectLang(LangContainer langContainer);
 
-    @NonNull
+
     default String getNameLocalized() {
         return this.getDetails().getName();
     }
 
-    @NonNull
+
     default String getPrefix() {
         return this.getDetails().getPrefix();
     }
 
-    @NonNull
+
     default String[] getCommandAliases() {
         return this.getDetails().getCommandAliases();
     }
 
-    @NonNull
+
     @Deprecated
     default String getLanguage() {
         return this.getDetails().getLanguage();
     }
 
-    default void info(@NonNull String msg) {
+    default void info(String msg) {
         this.getLogger().info(msg);
     }
 
-    default void warn(@NonNull String msg) {
+    default void warn(String msg) {
         this.getLogger().warning(msg);
     }
 
-    default void error(@NonNull String msg) {
+    default void error(String msg) {
         this.getLogger().severe(msg);
     }
 
-    default void warn(@NonNull String msg, Throwable t) {
+    default void warn(String msg, Throwable t) {
         this.getLogger().log(Level.WARNING, msg, t);
     }
 
-    default void error(@NonNull String msg, Throwable t) {
+    default void error(String msg, Throwable t) {
         this.getLogger().log(Level.SEVERE, msg, t);
     }
 
-    default void debug(@NonNull String msg) {
+    default void debug(String msg) {
         this.info("[DEBUG] " + msg);
     }
 
-    void registerListener(@NonNull Listener listener);
+    void registerListener(Listener listener);
 
-    void addChatHandler(@NonNull EventPriority priority, @NonNull UniversalChatEventHandler handler);
+    void addChatHandler(EventPriority priority, UniversalChatEventHandler handler);
 
-    void removeChatHandler(@NonNull UniversalChatEventHandler handler);
+    void removeChatHandler(UniversalChatEventHandler handler);
 
     @Deprecated
-    @NonNull
+
     LangManager getLangManager();
 
     @Deprecated
-    @NonNull
+
     CommandManager getCommandManager();
 
-    @NonNull
+
     MenuRegistry getMenuRegistry();
 
     @Deprecated
-    @NonNull
+
     default BukkitScheduler getScheduler() {
         return this.getServer().getScheduler();
     }
 
-    @NonNull
+
     AdaptedScheduler scheduler();
 
-    @NonNull
+
     DialogRegistry dialogRegistry();
 
-    @NonNull
+
     PluginManager getPluginManager();
 
-    <T> void showDialog(@NonNull Player player, @NonNull DialogKey<T> key, @NonNull T data,
+    <T> void showDialog(Player player, DialogKey<T> key, T data,
                         @Nullable Runnable callback);
 
-    void runTask(@NonNull Runnable consumer);
+    void runTask(Runnable consumer);
 
-    void runTask(Entity entity, @NonNull Runnable consumer);
+    void runTask(Entity entity, Runnable consumer);
 
-    void runTask(Location location, @NonNull Runnable consumer);
+    void runTask(Location location, Runnable consumer);
 
-    void runTask(Chunk chunk, @NonNull Runnable consumer);
+    void runTask(Chunk chunk, Runnable consumer);
 
-    void runTaskAsync(@NonNull Runnable consumer);
+    void runTaskAsync(Runnable consumer);
 
-    void runTaskLater(@NonNull Runnable consumer, long delay);
+    void runTaskLater(Runnable consumer, long delay);
 
-    void runTaskLaterAsync(@NonNull Runnable consumer, long delay);
+    void runTaskLaterAsync(Runnable consumer, long delay);
 
-    void runTaskTimer(@NonNull Runnable consumer, long delay, long interval);
+    void runTaskTimer(Runnable consumer, long delay, long interval);
 
-    void runTaskTimerAsync(@NonNull Runnable consumer, long delay, long interval);
+    void runTaskTimerAsync(Runnable consumer, long delay, long interval);
 
     @Deprecated
-    default void runTask(@NonNull Consumer<BukkitTask> consumer) {
+    default void runTask(Consumer<BukkitTask> consumer) {
         this.getScheduler().runTask(this, consumer);
     }
 
     @Deprecated
-    default void runTaskAsync(@NonNull Consumer<BukkitTask> consumer) {
+    default void runTaskAsync(Consumer<BukkitTask> consumer) {
         this.getScheduler().runTaskAsynchronously(this, consumer);
     }
 
     @Deprecated
-    default void runTaskLater(@NonNull Consumer<BukkitTask> consumer, long delay) {
+    default void runTaskLater(Consumer<BukkitTask> consumer, long delay) {
         this.getScheduler().runTaskLater(this, consumer, delay);
     }
 
     @Deprecated
-    default void runTaskLaterAsync(@NonNull Consumer<BukkitTask> consumer, long delay) {
+    default void runTaskLaterAsync(Consumer<BukkitTask> consumer, long delay) {
         this.getScheduler().runTaskLaterAsynchronously(this, consumer, delay);
     }
 
     @Deprecated
-    default void runTaskTimer(@NonNull Consumer<BukkitTask> consumer, long delay, long interval) {
+    default void runTaskTimer(Consumer<BukkitTask> consumer, long delay, long interval) {
         this.getScheduler().runTaskTimer(this, consumer, delay, interval);
     }
 
     @Deprecated
-    default void runTaskTimerAsync(@NonNull Consumer<BukkitTask> consumer, long delay, long interval) {
+    default void runTaskTimerAsync(Consumer<BukkitTask> consumer, long delay, long interval) {
         this.getScheduler().runTaskTimerAsynchronously(this, consumer, delay, interval);
     }
 
-    @NonNull
+
     @Deprecated
-    default UniTask createTask(@NonNull Runnable runnable) {
+    default UniTask createTask(Runnable runnable) {
         return new UniTask(this, runnable);
     }
 
-    @NonNull
+
     @Deprecated
-    default UniTask createAsyncTask(@NonNull Runnable runnable) {
+    default UniTask createAsyncTask(Runnable runnable) {
         return this.createTask(runnable).setAsync();
     }
 }

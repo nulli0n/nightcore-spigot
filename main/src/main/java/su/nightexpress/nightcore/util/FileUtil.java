@@ -1,13 +1,11 @@
 package su.nightexpress.nightcore.util;
 
-import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
-import su.nightexpress.nightcore.config.FileConfig;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.FileSystem;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -19,9 +17,22 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.stream.Stream;
 
-public class FileUtil {
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-    public static void copy(@NonNull InputStream inputStream, @NonNull File file) {
+import su.nightexpress.nightcore.config.FileConfig;
+
+@NullMarked
+public final class FileUtil {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(FileUtil.class);
+
+    private FileUtil() {
+    }
+
+    public static void copy(InputStream inputStream, File file) {
         try {
             FileOutputStream outputStream = new FileOutputStream(file);
             byte[] array = new byte[1024];
@@ -37,7 +48,8 @@ public class FileUtil {
         }
     }
 
-    public static boolean createFileIfNotExists(@NonNull Path path) {
+    @Deprecated(since = "2.17.0", forRemoval = true)
+    public static boolean createFileIfNotExists(Path path) {
         if (Files.exists(path)) return false;
 
         try {
@@ -51,7 +63,24 @@ public class FileUtil {
         }
     }
 
-    public static boolean create(@NonNull File file) {
+    /**
+     * Creates a new file at the specified path if it does not already exist.
+     * Also creates any necessary parent directories.
+     * 
+     * @param path the path of the file to create
+     * @return true if the file was created, false if it already exists
+     * @throws IOException if an I/O error occurs
+     */
+    public static boolean createFile(Path path) throws IOException {
+        if (Files.exists(path)) return false;
+
+        Files.createDirectories(path.getParent());
+        Files.createFile(path);
+        return true;
+    }
+
+    @Deprecated(since = "2.17.0", forRemoval = true)
+    public static boolean create(File file) {
         if (file.exists()) return false;
 
         File parent = file.getParentFile();
@@ -67,8 +96,8 @@ public class FileUtil {
         }
     }
 
-    @NonNull
-    public static String getNameWithoutExtension(@NonNull Path path) {
+
+    public static String getNameWithoutExtension(Path path) {
         String fileName = path.getFileName().toString();
         int index = fileName.lastIndexOf('.');
         if (index == -1) return fileName;
@@ -76,28 +105,28 @@ public class FileUtil {
         return fileName.substring(0, index);
     }
 
-    @NonNull
-    public static List<File> getConfigFiles(@NonNull String path) {
+
+    public static List<File> getConfigFiles(String path) {
         return getConfigFiles(path, false);
     }
 
-    @NonNull
-    public static List<File> getConfigFiles(@NonNull String path, boolean deep) {
+
+    public static List<File> getConfigFiles(String path, boolean deep) {
         return getFiles(path, FileConfig.EXTENSION, deep);
     }
 
-    @NonNull
-    public static List<File> getFiles(@NonNull String path) {
+
+    public static List<File> getFiles(String path) {
         return getFiles(path, false);
     }
 
-    @NonNull
-    public static List<File> getFiles(@NonNull String path, boolean deep) {
+
+    public static List<File> getFiles(String path, boolean deep) {
         return getFiles(path, null, deep);
     }
 
-    @NonNull
-    public static List<File> getFiles(@NonNull String path, @Nullable String extension, boolean deep) {
+
+    public static List<File> getFiles(String path, @Nullable String extension, boolean deep) {
         List<File> files = new ArrayList<>();
 
         File folder = new File(path);
@@ -117,35 +146,34 @@ public class FileUtil {
         return files;
     }
 
-    @NonNull
-    public static List<Path> findYamlFiles(@NonNull String directoryPath) {
+
+    public static List<Path> findYamlFiles(String directoryPath) {
         return findYamlFiles(Path.of(directoryPath));
     }
 
-    @NonNull
-    public static List<Path> findFiles(@NonNull String directoryPath) {
+
+    public static List<Path> findFiles(String directoryPath) {
         return findFiles(Path.of(directoryPath));
     }
 
-    @NonNull
-    public static List<Path> findFiles(@NonNull String directoryPath, @NonNull Predicate<Path> predicate) {
+
+    public static List<Path> findFiles(String directoryPath, Predicate<Path> predicate) {
         return findFiles(Path.of(directoryPath), predicate);
     }
 
 
-    @NonNull
-    public static List<Path> findYamlFiles(@NonNull Path directoryPath) {
+    public static List<Path> findYamlFiles(Path directoryPath) {
         return findFiles(directoryPath, path -> Files.isRegularFile(path) && path.toString().endsWith(
             FileConfig.EXTENSION));
     }
 
-    @NonNull
-    public static List<Path> findFiles(@NonNull Path directoryPath) {
+
+    public static List<Path> findFiles(Path directoryPath) {
         return findFiles(directoryPath, Files::isRegularFile);
     }
 
-    @NonNull
-    public static List<Path> findFiles(@NonNull Path path, @NonNull Predicate<Path> predicate) {
+
+    public static List<Path> findFiles(Path path, Predicate<Path> predicate) {
         if (!Files.exists(path)) return Collections.emptyList();
 
         try (Stream<Path> stream = Files.list(path)) {
@@ -157,8 +185,8 @@ public class FileUtil {
         }
     }
 
-    @NonNull
-    public static List<File> getFolders(@NonNull String path) {
+
+    public static List<File> getFolders(String path) {
         File folder = new File(path);
         File[] listOfFiles = folder.listFiles();
         if (listOfFiles == null) return Collections.emptyList();
@@ -166,11 +194,11 @@ public class FileUtil {
         return Stream.of(listOfFiles).filter(File::isDirectory).toList();
     }
 
-    public static boolean deleteRecursive(@NonNull String path) {
+    public static boolean deleteRecursive(String path) {
         return deleteRecursive(new File(path));
     }
 
-    public static boolean deleteRecursive(@NonNull File dir) {
+    public static boolean deleteRecursive(File dir) {
         if (!dir.exists()) return false;
 
         File[] inside = dir.listFiles();
@@ -182,7 +210,8 @@ public class FileUtil {
         return dir.delete();
     }
 
-    public static void extractResources(@NonNull File pluginFile, @NonNull String fromPath, @NonNull File destination) {
+    @Deprecated
+    public static void extractResources(File pluginFile, String fromPath, File destination) {
         if (!destination.exists()) {
             if (!destination.mkdirs()) {
                 return;
@@ -215,7 +244,49 @@ public class FileUtil {
             jar.close();
         }
         catch (IOException exception) {
-            exception.printStackTrace();
+            LOGGER.error("Failed to extract resources from JAR: " + pluginFile, exception);
+        }
+    }
+
+    public static void extractResources(Path pluginFile, String fromPath, Path destination) {
+        try {
+            Files.createDirectories(destination);
+
+            // Open the JAR file as a file system
+            try (FileSystem jarFs = FileSystems.newFileSystem(pluginFile, (ClassLoader) null)) {
+                Path sourceRoot = jarFs.getPath(fromPath);
+
+                if (Files.notExists(sourceRoot)) {
+                    return;
+                }
+
+                // Walk through the file tree inside the JAR
+                try (Stream<Path> pathStream = Files.walk(sourceRoot)) {
+                    pathStream.forEach(jarPath -> {
+                        try {
+                            // Compute the relative path of the file inside the JAR (e.g., "config/lang.yml" -> "lang.yml")
+                            Path relativePath = sourceRoot.relativize(jarPath);
+
+                            // Resolve the target file path in the destination directory
+                            Path targetFile = destination.resolve(relativePath.toString());
+
+                            if (Files.isDirectory(jarPath)) {
+                                Files.createDirectories(targetFile);
+                            }
+                            else if (Files.notExists(targetFile)) {
+                                Files.createDirectories(targetFile.getParent());
+                                Files.copy(jarPath, targetFile); // Copy the file from the JAR to the destination
+                            }
+                        }
+                        catch (IOException e) {
+                            LOGGER.error("Failed to copy resource from JAR: " + jarPath, e);
+                        }
+                    });
+                }
+            }
+        }
+        catch (IOException e) {
+            LOGGER.error("Failed to extract resources from JAR: " + pluginFile, e);
         }
     }
 }
