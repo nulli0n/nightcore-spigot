@@ -118,6 +118,7 @@ public class NightCore extends NightPlugin {
     @Override
     protected void onStartup() {
         super.onStartup();
+        EngineCodecRegistrar.register();
 
         this.menuRegistry = new MenuRegistry(this);
         this.chatManager.setup();
