@@ -91,6 +91,7 @@ public class FileConfig extends YamlConfiguration {
     }
 
     private FileConfig(Path path) {
+        super();
         this.path = path;
         this.changed = false;
         this.options().width(512);
