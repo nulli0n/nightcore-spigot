@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.Nameable;
 import org.bukkit.OfflinePlayer;
@@ -140,6 +141,8 @@ public interface Software {
     AdaptedKey createKey(String string);
 
     AdaptedKey getKey(World world);
+
+    AdaptedKey getKey(Keyed keyed);
 
     NightProfile createProfile(UUID uuid);
 

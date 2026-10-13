@@ -12,6 +12,7 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.Nameable;
 import org.bukkit.OfflinePlayer;
@@ -265,6 +266,11 @@ public class PaperBridge implements Software {
     @Override
     public AdaptedKey getKey(World world) {
         return new PaperKey(world.key());
+    }
+
+    @Override
+    public AdaptedKey getKey(Keyed keyed) {
+        return new PaperKey(keyed.getKey());
     }
 
     @Override

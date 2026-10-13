@@ -15,6 +15,7 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.Nameable;
 import org.bukkit.NamespacedKey;
@@ -329,6 +330,11 @@ public class SpigotBridge implements Software {
     @Override
     public AdaptedKey getKey(World world) {
         return new SpigotKey(world.getKey());
+    }
+
+    @Override
+    public AdaptedKey getKey(Keyed keyed) {
+        return new SpigotKey(keyed.getKey());
     }
 
     @Override
