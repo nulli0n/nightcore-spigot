@@ -7,6 +7,7 @@ import su.nightexpress.nightcore.locale.LangEntry;
 import su.nightexpress.nightcore.locale.entry.*;
 import su.nightexpress.nightcore.locale.message.MessageData;
 import su.nightexpress.nightcore.util.bridge.RegistryType;
+import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 import su.nightexpress.nightcore.util.text.night.wrapper.TagWrappers;
 
 import static su.nightexpress.nightcore.util.Placeholders.*;
@@ -160,6 +161,18 @@ public final class CoreLang implements LangContainer {
 
     public static final MessageLocale ERROR_INVALID_PLAYER = LangEntry.builder("Error.InvalidPlayer")
         .chatMessage(SOFT_RED.wrap("Player not found!"));
+
+    public static final MessageLocale CORE_UI_ERROR_MENU_NOT_FOUND = LangEntry
+        .builder("core.ui.menu.not_found")
+        .chatMessage(TagWrappers.RED.wrap("Menu " +
+            TagWrappers.WHITE.wrap(CommonPlaceholders.GENERIC_VALUE) + " not found.")
+        );
+
+    public static final MessageLocale CORE_UI_ERROR_DIALOG_NOT_FOUND = LangEntry
+        .builder("core.ui.dialog.not_found")
+        .chatMessage(TagWrappers.RED.wrap("Dialog " +
+            TagWrappers.WHITE.wrap(CommonPlaceholders.GENERIC_VALUE) + " not found.")
+        );
 
     public static final TextLocale TIME_LABEL_DAY    = LangEntry.builder("Time.Label.Day").text("%sd.");
     public static final TextLocale TIME_LABEL_HOUR   = LangEntry.builder("Time.Label.Hour").text("%sh.");

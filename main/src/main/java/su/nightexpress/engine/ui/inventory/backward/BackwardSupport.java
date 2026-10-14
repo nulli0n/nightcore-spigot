@@ -1,4 +1,4 @@
-package su.nightexpress.engine.ui.menu;
+package su.nightexpress.engine.ui.inventory.backward;
 
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;

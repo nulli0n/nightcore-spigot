@@ -8,18 +8,19 @@ import su.nightexpress.nightcore.ui.inventory.condition.ItemStateCondition;
 import su.nightexpress.nightcore.ui.inventory.condition.NamedCondition;
 import su.nightexpress.nightcore.ui.inventory.item.DisplayModifier;
 import su.nightexpress.nightcore.ui.inventory.display.NamedDisplayModifier;
-import su.nightexpress.nightcore.util.registry.StringRegistry;
+import java.util.HashMap;
+import java.util.Map;
 
 public class MenuDataRegistry {
 
-    private final StringRegistry<MenuItemAction>     actionRegistry;
-    private final StringRegistry<ItemStateCondition> conditionRegistry;
-    private final StringRegistry<DisplayModifier>    displayModifierRegistry;
+    private final Map<String, MenuItemAction>     actionRegistry;
+    private final Map<String, ItemStateCondition> conditionRegistry;
+    private final Map<String, DisplayModifier>    displayModifierRegistry;
 
     public MenuDataRegistry() {
-        this.actionRegistry = new StringRegistry<>();
-        this.conditionRegistry = new StringRegistry<>();
-        this.displayModifierRegistry = new StringRegistry<>();
+        this.actionRegistry = new HashMap<>();
+        this.conditionRegistry = new HashMap<>();
+        this.displayModifierRegistry = new HashMap<>();
     }
 
     public void registerAction(@NonNull NamedAction action) {
@@ -27,14 +28,13 @@ public class MenuDataRegistry {
     }
 
     public void registerAction(@NonNull String id, @NonNull MenuItemAction action) {
-        this.actionRegistry.register(id, action);
+        this.actionRegistry.put(id, action);
     }
 
     @Nullable
     public MenuItemAction getAction(@NonNull String id) {
-        return this.actionRegistry.getByKey(id);
+        return this.actionRegistry.get(id);
     }
-
 
 
     public void registerCondition(@NonNull NamedCondition condition) {
@@ -42,14 +42,13 @@ public class MenuDataRegistry {
     }
 
     public void registerCondition(@NonNull String id, @NonNull ItemStateCondition condition) {
-        this.conditionRegistry.register(id, condition);
+        this.conditionRegistry.put(id, condition);
     }
 
     @Nullable
     public ItemStateCondition getCondition(@NonNull String id) {
-        return this.conditionRegistry.getByKey(id);
+        return this.conditionRegistry.get(id);
     }
-
 
 
     public void registerDisplayModifier(@NonNull NamedDisplayModifier modifier) {
@@ -57,29 +56,26 @@ public class MenuDataRegistry {
     }
 
     public void registerDisplayModifier(@NonNull String id, @NonNull DisplayModifier modifier) {
-        this.displayModifierRegistry.register(id, modifier);
+        this.displayModifierRegistry.put(id, modifier);
     }
 
     @Nullable
     public DisplayModifier getDisplayModifier(@NonNull String id) {
-        return this.displayModifierRegistry.getByKey(id);
+        return this.displayModifierRegistry.get(id);
     }
 
-
-
-
     @NonNull
-    public StringRegistry<MenuItemAction> getActionRegistry() {
+    public Map<String, MenuItemAction> getActionRegistry() {
         return this.actionRegistry;
     }
 
     @NonNull
-    public StringRegistry<ItemStateCondition> getConditionRegistry() {
+    public Map<String, ItemStateCondition> getConditionRegistry() {
         return this.conditionRegistry;
     }
 
     @NonNull
-    public StringRegistry<DisplayModifier> getDisplayModifierRegistry() {
+    public Map<String, DisplayModifier> getDisplayModifierRegistry() {
         return this.displayModifierRegistry;
     }
 }

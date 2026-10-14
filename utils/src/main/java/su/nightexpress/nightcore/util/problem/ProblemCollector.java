@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
+@Deprecated
 public class ProblemCollector implements ProblemReporter {
 
     private static final boolean USE_COLORS = true;

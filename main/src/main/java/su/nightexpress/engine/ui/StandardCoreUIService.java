@@ -1,0 +1,62 @@
+package su.nightexpress.engine.ui;
+
+import org.bukkit.entity.Player;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
+import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine.ui.inventory.Menu;
+import su.nightexpress.engine.ui.inventory.context.MenuContext;
+import su.nightexpress.engine.ui.inventory.engine.MenuEngine;
+import su.nightexpress.engine.ui.inventory.registry.MenuKey;
+import su.nightexpress.engine.ui.inventory.registry.MenuRegistry;
+import su.nightexpress.nightcore.core.config.CoreLang;
+import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
+import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;
+import su.nightexpress.nightcore.ui.dialog.wrap.DialogRegistry;
+import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
+
+@NullMarked
+public class StandardCoreUIService implements CoreUIService {
+
+    private final MenuRegistry   menus;
+    private final MenuEngine     menuEngine;
+    private final DialogRegistry dialogs;
+
+    public StandardCoreUIService(MenuRegistry menus, MenuEngine menuEngine, DialogRegistry dialogs) {
+        this.menus = menus;
+        this.menuEngine = menuEngine;
+        this.dialogs = dialogs;
+    }
+
+    @Override
+    public <T> void registerDialog(DialogKey<T> key, Dialog<T> dialog) {
+        this.dialogs.register(key, dialog);
+    }
+
+    @Override
+    public <T extends MenuContext> void registerMenu(MenuKey<T> key, Menu<T> menu) {
+        this.menus.register(key, menu);
+    }
+
+    @Override
+    public <T extends MenuContext> void unregisterMenu(MenuKey<T> key) {
+        this.menus.unregister(key);
+    }
+
+    @Override
+    public <T extends MenuContext> ActionResult openMenu(Player player, MenuKey<T> key, T context) {
+        return this.menuEngine.openMenu(player, key, context);
+    }
+
+    @Override
+    public <T> ActionResult showDialog(Player player, DialogKey<T> key, T context, @Nullable Runnable callback) {
+        if (!this.dialogs.show(player, key, context, callback)) {
+            return ActionResult.fail(CoreLang.CORE_UI_ERROR_DIALOG_NOT_FOUND, ctx -> ctx
+                .with(CommonPlaceholders.GENERIC_VALUE, key::id)
+            );
+        }
+
+        return ActionResult.ok();
+    }
+}

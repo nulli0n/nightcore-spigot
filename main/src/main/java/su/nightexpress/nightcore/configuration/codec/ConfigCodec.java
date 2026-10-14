@@ -20,22 +20,24 @@ public interface ConfigCodec<T> {
         return null;
     }
 
+    @Deprecated(since = "2.17.0", forRemoval = true)
     default Optional<T> readOptional(FileConfig config, String path) {
         if (!config.contains(path)) return Optional.empty();
         try {
             return Optional.ofNullable(this.read(config, path));
         }
-        catch (Exception e) {
+        catch (CodecReadException e) {
             return Optional.empty();
         }
     }
 
+    @Deprecated(since = "2.17.0", forRemoval = true)
     default T read(FileConfig config, String path, T defaultValue) {
         return this.readOptional(config, path).orElse(defaultValue);
     }
 
     static <T> ConfigCodec<T> of(Loader<T> loader, Writer<T> writer) {
-        return new ConfigCodec<T>() {
+        return new ConfigCodec<>() {
 
             @Override
             public T read(FileConfig config, String path) throws CodecReadException {
@@ -54,13 +56,13 @@ public interface ConfigCodec<T> {
     }
 
     @FunctionalInterface
-    public interface Loader<T> {
+    interface Loader<T> {
 
         T read(FileConfig config, String path);
     }
 
     @FunctionalInterface
-    public interface Writer<T> {
+    interface Writer<T> {
 
         void write(FileConfig config, String path, T value);
     }

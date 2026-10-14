@@ -5,21 +5,22 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine.ui.inventory.Menu;
+import su.nightexpress.engine.ui.inventory.context.MenuContext;
+import su.nightexpress.engine.ui.inventory.registry.MenuKey;
 import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;
-import su.nightexpress.nightcore.ui.inventory.menu.AbstractObjectMenu;
 
 @NullMarked
 public interface CoreUIService {
 
     <T> void registerDialog(DialogKey<T> key, Dialog<T> dialog);
 
-    <T> void registerMenu(MenuKey<T> key, AbstractObjectMenu<T> menu);
+    <T extends MenuContext> void registerMenu(MenuKey<T> key, Menu<T> menu);
 
-    <T> void unregisterMenu(MenuKey<T> key);
+    <T extends MenuContext> void unregisterMenu(MenuKey<T> key);
 
-    <T> ActionResult openMenu(Player player, MenuKey<T> key, T context);
+    <T extends MenuContext> ActionResult openMenu(Player player, MenuKey<T> key, T context);
 
     <T> ActionResult showDialog(Player player, DialogKey<T> key, T context, @Nullable Runnable callback);
 }

@@ -3,37 +3,30 @@ package su.nightexpress.nightcore.bridge.scheduler;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+@NullMarked
 public interface AdaptedScheduler {
 
     void cancelTasks();
 
-    @NonNull
-    AdaptedTask runTask(@NonNull Runnable runnable);
+    AdaptedTask runTask(Runnable runnable);
 
     @Nullable
-    AdaptedTask runTask(@NonNull Entity entity, @NonNull Runnable runnable);
+    AdaptedTask runTask(Entity entity, Runnable runnable);
 
-    @NonNull
-    AdaptedTask runTask(@NonNull Location location, @NonNull Runnable runnable);
+    AdaptedTask runTask(Location location, Runnable runnable);
 
-    @NonNull
-    AdaptedTask runTask(@NonNull Chunk chunk, @NonNull Runnable runnable);
+    AdaptedTask runTask(Chunk chunk, Runnable runnable);
 
-    @NonNull
-    AdaptedTask runTaskAsync(@NonNull Runnable runnable);
+    AdaptedTask runTaskAsync(Runnable runnable);
 
-    @NonNull
-    AdaptedTask runTaskLater(@NonNull Runnable runnable, long delay);
+    AdaptedTask runTaskLater(Runnable runnable, long delay);
 
-    @NonNull
-    AdaptedTask runTaskLaterAsync(@NonNull Runnable runnable, long delay);
+    AdaptedTask runTaskLaterAsync(Runnable runnable, long delay);
 
-    @NonNull
-    AdaptedTask runTaskTimer(@NonNull Runnable runnable, long delay, long period);
+    AdaptedTask runTaskTimer(Runnable runnable, long delay, long period);
 
-    @NonNull
-    AdaptedTask runTaskTimerAsync(@NonNull Runnable runnable, long delay, long period);
+    AdaptedTask runTaskTimerAsync(Runnable runnable, long delay, long period);
 }
