@@ -19,6 +19,7 @@ public class CodecRegistry {
         this.codecByType.put(type, codec);
     }
 
+    @Deprecated
     public <T> void register(TypeReference<T> typeRef, ConfigCodec<T> codec) {
         this.codecByType.put(typeRef.getType(), codec);
     }
@@ -39,6 +40,7 @@ public class CodecRegistry {
         return this.resolveCodec(type);
     }
 
+    @Deprecated
     public <T> @Nullable ConfigCodec<T> get(TypeReference<T> typeRef) {
         return this.resolveCodec(typeRef.getType());
     }
