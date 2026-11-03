@@ -3,6 +3,7 @@ package su.nightexpress.engine.ui.inventory.engine;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import org.bukkit.entity.Player;
@@ -30,7 +31,7 @@ public class MenuSessionManager {
     }
 
     public Collection<InventoryViewer<?>> getSessions() {
-        return this.viewers.values();
+        return Set.copyOf(this.viewers.values());
     }
 
     public @Nullable InventoryViewer<?> getSession(Player player) {

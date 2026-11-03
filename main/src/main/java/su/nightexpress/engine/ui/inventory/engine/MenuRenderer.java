@@ -6,12 +6,14 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 
+import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
 import su.nightexpress.engine.ui.inventory.Menu;
 import su.nightexpress.engine.ui.inventory.context.MenuContext;
+import su.nightexpress.engine.ui.inventory.display.DisplayModifier;
+import su.nightexpress.engine.ui.inventory.item.ItemRenderContext;
 import su.nightexpress.engine.ui.inventory.item.MenuItem;
 import su.nightexpress.engine.ui.inventory.viewer.InventoryViewer;
 import su.nightexpress.engine.ui.inventory.viewer.ViewerContext;
-import su.nightexpress.nightcore.util.bukkit.NightItem;
 
 public class MenuRenderer {
 
@@ -28,14 +30,19 @@ public class MenuRenderer {
 
         menu.onPrepare(context, view, inventory, menuItems);
 
+        if (context.isCloseRequested()) return;
+
         menuItems.forEach(menuItem -> {
             if (!menuItem.isVisibleFor(viewer, context)) return;
 
-            NightItem icon = menuItem.getIcon();
+            ItemStackTemplate item = menuItem.getIcon();
+            ItemStack itemStack = item.createItem();
+            if (itemStack == null) return;
 
-            menuItem.modifyDisplay(context, icon);
-
-            ItemStack itemStack = icon.getItemStack();
+            DisplayModifier<? super T> modifier = menuItem.getDisplayModifier();
+            if (modifier != null) {
+                modifier.modify(context, new ItemRenderContext(itemStack));
+            }
 
             for (int slot : menuItem.getSlots()) {
                 if (slot < 0 || slot >= inventory.getSize()) continue;

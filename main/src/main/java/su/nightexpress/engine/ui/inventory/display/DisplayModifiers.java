@@ -1,7 +1,7 @@
 package su.nightexpress.engine.ui.inventory.display;
 
-import java.util.function.UnaryOperator;
-
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.ui.inventory.context.MenuContext;
@@ -13,14 +13,18 @@ import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 public final class DisplayModifiers {
 
     public static final NamedDisplayModifier<MenuContext> VIEWER_SKULL = new NamedDisplayModifier<>(
-        "viewer_skull", (context, item) -> {
-            item.setPlayerProfile(Players.getProfile(context.getPlayer()));
+        "viewer_skull", (context, renderContext) -> {
+            ItemStack itemStack = renderContext.getItemStack();
+            if (itemStack.getType() == Material.PLAYER_HEAD) {
+                Players.getProfile(context.getPlayer()).apply(itemStack);
+            }
         });
 
     public static final DisplayModifier<MenuContext> PLACEHOLDER_API = new NamedDisplayModifier<>(
-        "placeholder_api", (context, item) -> {
-            UnaryOperator<String> operator = CommonPlaceholders.forPlaceholderAPI(context.getPlayer());
-            item.replaceNameWithLore(operator);
+        "placeholder_api", (context, renderContext) -> {
+            renderContext.addReplacer(builder -> {
+                builder.andThen(CommonPlaceholders.forPlaceholderAPI(context.getPlayer()));
+            });
         }
     );
 

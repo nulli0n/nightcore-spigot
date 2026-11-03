@@ -6,13 +6,31 @@ import su.nightexpress.engine.locale.LocaleFiles;
 import su.nightexpress.engine.locale.LocaleKey;
 import su.nightexpress.engine.locale.LocaleNamespace;
 import su.nightexpress.engine.locale.factory.LocalizedMenuItems;
+import su.nightexpress.engine.locale.factory.LocalizedMessages;
 import su.nightexpress.engine.locale.type.LocalizedMenuItem;
+import su.nightexpress.engine.locale.type.LocalizedMessage;
+import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
+import su.nightexpress.nightcore.util.text.night.wrapper.TagWrappers;
 
 @NullMarked
 public final class EngineLang {
 
-    public static final LocaleNamespace NAMESPACE = new LocaleNamespace("engine");
-    public static final LocaleNamespace UI        = new LocaleNamespace("ui").inFile(LocaleFiles.MENUS);
+    public static final LocaleNamespace NAMESPACE = new LocaleNamespace("");
+
+    public static final LocaleNamespace MESSAGES = NAMESPACE.sub("messages").inFile(LocaleFiles.MESSAGES);
+    public static final LocaleNamespace UI       = NAMESPACE.sub("ui").inFile(LocaleFiles.MENUS);
+
+    public static final LocaleKey<LocalizedMessage> MESSAGE_UI_DIALOG_NOT_FOUND = MESSAGES.register(
+        "ui.dialog.not_found", LocalizedMessages.chat(
+            "Dialog " + TagWrappers.RED.wrap(CommonPlaceholders.GENERIC_VALUE) + " not found."
+        )
+    );
+
+    public static final LocaleKey<LocalizedMessage> MESSAGE_UI_MENU_NOT_FOUND = MESSAGES.register(
+        "ui.menu.not_found", LocalizedMessages.chat(
+            "Menu " + TagWrappers.RED.wrap(CommonPlaceholders.GENERIC_VALUE) + " not found."
+        )
+    );
 
     public static final LocaleKey<LocalizedMenuItem> UI_GENERIC_BUTTON_BACK = UI.register(
         "generic.button.back",

@@ -10,7 +10,7 @@ import su.nightexpress.engine.ui.inventory.context.MenuContext;
 import su.nightexpress.engine.ui.inventory.engine.MenuEngine;
 import su.nightexpress.engine.ui.inventory.registry.MenuKey;
 import su.nightexpress.engine.ui.inventory.registry.MenuRegistry;
-import su.nightexpress.nightcore.core.config.CoreLang;
+import su.nightexpress.nightcore.core.config.EngineLang;
 import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogRegistry;
@@ -52,7 +52,7 @@ public class StandardCoreUIService implements CoreUIService {
     @Override
     public <T> ActionResult showDialog(Player player, DialogKey<T> key, T context, @Nullable Runnable callback) {
         if (!this.dialogs.show(player, key, context, callback)) {
-            return ActionResult.fail(CoreLang.CORE_UI_ERROR_DIALOG_NOT_FOUND, ctx -> ctx
+            return ActionResult.fail(EngineLang.MESSAGE_UI_DIALOG_NOT_FOUND, ctx -> ctx
                 .with(CommonPlaceholders.GENERIC_VALUE, key::id)
             );
         }

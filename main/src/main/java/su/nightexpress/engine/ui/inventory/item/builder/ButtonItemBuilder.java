@@ -3,17 +3,17 @@ package su.nightexpress.engine.ui.inventory.item.builder;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
 import su.nightexpress.engine.ui.inventory.action.ItemAction;
 import su.nightexpress.engine.ui.inventory.condition.ItemCondition;
 import su.nightexpress.engine.ui.inventory.context.MenuContext;
 import su.nightexpress.engine.ui.inventory.display.DisplayModifier;
 import su.nightexpress.engine.ui.inventory.item.ItemType;
-import su.nightexpress.nightcore.util.bukkit.NightItem;
 
 @NullMarked
 public final class ButtonItemBuilder<T extends MenuContext> extends AbstractMenuItemBuilder<T, ButtonItemBuilder<T>> {
 
-    public ButtonItemBuilder(NightItem icon) {
+    public ButtonItemBuilder(ItemStackTemplate icon) {
         super(ItemType.BUTTON, icon);
     }
 

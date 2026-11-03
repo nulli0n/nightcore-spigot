@@ -15,6 +15,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
+import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItem;
 import su.nightexpress.engine.ui.inventory.MenuDataRegistry;
 import su.nightexpress.engine.ui.inventory.Named;
 import su.nightexpress.engine.ui.inventory.action.ItemAction;
@@ -26,14 +28,13 @@ import su.nightexpress.engine.ui.inventory.display.DisplayModifier;
 import su.nightexpress.engine.ui.inventory.display.type.CompositeDisplayModifier;
 import su.nightexpress.engine.ui.inventory.item.ItemType;
 import su.nightexpress.engine.ui.inventory.item.MenuItem;
+import su.nightexpress.engine.ui.inventory.settings.MenuSettings;
 import su.nightexpress.engine.ui.inventory.settings.StandardMenuSettings;
 import su.nightexpress.engine.ui.inventory.type.InventoryMenu;
-import su.nightexpress.engine.ui.inventory.settings.MenuSettings;
 import su.nightexpress.nightcore.config.FileConfig;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodecs;
 import su.nightexpress.nightcore.util.LowerCase;
-import su.nightexpress.nightcore.util.bukkit.NightItem;
 
 @NullMarked
 public class MenuConfigLoader<T extends MenuContext> {
@@ -59,11 +60,12 @@ public class MenuConfigLoader<T extends MenuContext> {
         MenuSettings defaultSettings = this.menu.getDefaultSettings();
         StandardMenuSettings settings = StandardMenuSettings.load(config, defaultSettings);
 
+        consumer.accept(config);
+
         Map<ItemType, Map<String, MenuItem<T>>> loadedItems = new EnumMap<>(ItemType.class);
         loadedItems.put(ItemType.BUTTON, this.loadButtons(config, SECTION_BUTTONS, ItemType.BUTTON));
         loadedItems.put(ItemType.CUSTOM, this.loadButtons(config, SECTION_CUSTOM, ItemType.CUSTOM));
 
-        consumer.accept(config);
         config.saveChanges();
 
         return new ParsedMenuData<>(settings, loadedItems);
@@ -103,10 +105,11 @@ public class MenuConfigLoader<T extends MenuContext> {
     }
 
     private MenuItem<T> readItem(FileConfig config, String path, @Nullable MenuItem<T> defaultItem) {
-        NightItem fallbackIcon = defaultItem == null ? NightItem.fromType(Material.STONE) : defaultItem.getIcon();
+        ItemStackTemplate fallbackIcon = defaultItem == null ? CompositeItem.definition(Material.STONE)
+            .build() : defaultItem.getIcon();
         int[] fallbackSlots = defaultItem == null ? new int[0] : defaultItem.getSlots();
 
-        NightItem icon = config.getOrSet(path + ".Icon", ConfigCodecs.NIGHT_ITEM, fallbackIcon);
+        ItemStackTemplate icon = config.getOrSet(path + ".Icon", ItemStackTemplate.class, fallbackIcon);
         int[] slots = config.getOrSet(path + ".Slots", ConfigCodecs.INT_ARRAY, fallbackSlots);
 
         ItemAction<? super T> extraAction = this.readAction(config, path + ".Actions");
@@ -150,6 +153,7 @@ public class MenuConfigLoader<T extends MenuContext> {
             config.set(path + ".Condition", namedCondition.name());
         }
 
+        // TODO: Support for composite modifier
         if (item.getDisplayModifier() instanceof Named namedModifier) {
             config.set(path + ".DisplayModifiers", List.of(namedModifier.name()));
         }

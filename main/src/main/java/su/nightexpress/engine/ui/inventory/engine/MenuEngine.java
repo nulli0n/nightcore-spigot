@@ -19,6 +19,8 @@ import su.nightexpress.engine.ui.inventory.viewer.InventoryViewer;
 import su.nightexpress.engine.ui.inventory.viewer.ViewerContext;
 import su.nightexpress.nightcore.NightCorePlugin;
 import su.nightexpress.nightcore.core.CoreConfig;
+import su.nightexpress.nightcore.core.config.EngineLang;
+import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 
 @NullMarked
 public class MenuEngine {
@@ -44,16 +46,27 @@ public class MenuEngine {
         Menu<T> menu = this.registry.get(key);
         if (menu == null) {
             LOGGER.warn("Menu not found for key: {}", key);
-            return ActionResult.fail(); // TODO
+            return ActionResult.fail(EngineLang.MESSAGE_UI_MENU_NOT_FOUND, ctx -> ctx
+                .with(CommonPlaceholders.GENERIC_VALUE, () -> key.id().value())
+            );
         }
 
         return this.openMenu(player, menu, context);
     }
 
     public <T extends MenuContext> ActionResult openMenu(Player player, Menu<T> menu, T context) {
+        if (!player.isOnline()) {
+            return ActionResult.fail(); // Player is not online, cannot open menu.
+        }
+
         InventoryViewer<T> viewer = this.sessionManager.createSession(player, menu, context);
 
         this.renderer.render(viewer);
+
+        if (viewer.getContext().isCloseRequested()) {
+            player.closeInventory();
+            return ActionResult.fail();
+        }
 
         player.openInventory(viewer.getView());
         return ActionResult.ok();

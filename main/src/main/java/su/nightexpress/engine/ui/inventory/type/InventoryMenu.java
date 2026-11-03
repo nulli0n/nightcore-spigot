@@ -8,10 +8,15 @@ import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
+import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItem;
 import su.nightexpress.engine.ui.inventory.Menu;
 import su.nightexpress.engine.ui.inventory.MenuDataRegistry;
 import su.nightexpress.engine.ui.inventory.config.MenuConfigLoader;
@@ -26,8 +31,9 @@ import su.nightexpress.engine.ui.inventory.item.builder.CustomItemBuilder;
 import su.nightexpress.engine.ui.inventory.settings.MenuSettings;
 import su.nightexpress.engine.ui.inventory.viewer.InventoryViewer;
 import su.nightexpress.engine.ui.inventory.viewer.ViewerContext;
+import su.nightexpress.nightcore.integration.placeholder.PAPI;
 import su.nightexpress.nightcore.util.bridge.wrapper.NightComponent;
-import su.nightexpress.nightcore.util.bukkit.NightItem;
+import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 import su.nightexpress.nightcore.util.text.night.NightMessage;
 
 @NullMarked
@@ -77,7 +83,15 @@ public abstract class InventoryMenu<T extends MenuContext> implements Menu<T> {
     public abstract void defineDefaultLayout();
 
     protected String getRawTitle(ViewerContext<T> context) {
-        return this.settings.title();
+        String title = this.settings.resolveTitle();
+        Player player = context.getPlayer();
+
+        String replaced = title;
+        if (PAPI.isPresent()) {
+            replaced = CommonPlaceholders.forPlaceholderAPI(player).apply(title);
+        }
+
+        return replaced;
     }
 
     @Override
@@ -105,12 +119,24 @@ public abstract class InventoryMenu<T extends MenuContext> implements Menu<T> {
         this.settings = settings;
     }
 
-    protected CustomItemBuilder<T> customBuilder(NightItem item) {
+    protected CustomItemBuilder<T> customBuilder(ItemStackTemplate item) {
         return MenuItem.custom(item);
     }
 
-    protected ButtonItemBuilder<T> buttonBuilder(NightItem item) {
+    protected CustomItemBuilder<T> customBuilder(Material material, Consumer<CompositeItem.Builder> consumer) {
+        CompositeItem.Builder builder = CompositeItem.definition(material);
+        consumer.accept(builder);
+        return MenuItem.custom(builder.build());
+    }
+
+    protected ButtonItemBuilder<T> buttonBuilder(ItemStackTemplate item) {
         return MenuItem.button(item);
+    }
+
+    protected ButtonItemBuilder<T> buttonBuilder(Material material, Consumer<CompositeItem.Builder> consumer) {
+        CompositeItem.Builder builder = CompositeItem.definition(material);
+        consumer.accept(builder);
+        return MenuItem.button(builder.build());
     }
 
     public void addDefaultButton(ParsedMenuItem<T> parsedMenuItem) {
@@ -148,11 +174,10 @@ public abstract class InventoryMenu<T extends MenuContext> implements Menu<T> {
         return this.parsedButtons;
     }
 
-    protected <E> List<MenuItem<T>> paginate(InventoryViewer<T> viewer,
+    protected <E> List<MenuItem<T>> paginate(ViewerContext<T> viewContext,
                                              Collection<E> elements,
                                              int[] slots,
                                              PagedItemMapper<E, T> mapper) {
-        ViewerContext<T> viewContext = viewer.getContext();
         if (slots.length == 0 || elements.isEmpty()) {
             viewContext.setTotalPages(1);
             viewContext.setCurrentPage(1);

@@ -5,6 +5,7 @@ import java.util.Arrays;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
 import su.nightexpress.engine.ui.inventory.action.ActionContext;
 import su.nightexpress.engine.ui.inventory.action.ItemAction;
 import su.nightexpress.engine.ui.inventory.condition.ItemCondition;
@@ -14,38 +15,37 @@ import su.nightexpress.engine.ui.inventory.item.builder.ButtonItemBuilder;
 import su.nightexpress.engine.ui.inventory.item.builder.CustomItemBuilder;
 import su.nightexpress.engine.ui.inventory.viewer.InventoryViewer;
 import su.nightexpress.engine.ui.inventory.viewer.ViewerContext;
-import su.nightexpress.nightcore.util.bukkit.NightItem;
 
 @NullMarked
 public final class MenuItem<T extends MenuContext> {
 
-    private final ItemType  type;
-    private final NightItem icon;
-    private final int[]     slots;
+    private final ItemType          type;
+    private final ItemStackTemplate icon;
+    private final int[]             slots;
 
     private final @Nullable ItemAction<? super T>      action;
     private final @Nullable ItemCondition<? super T>   condition;
     private final @Nullable DisplayModifier<? super T> displayModifier;
 
     public MenuItem(ItemType type,
-                    NightItem icon,
+                    ItemStackTemplate icon,
                     int[] slots,
                     @Nullable ItemAction<? super T> action,
                     @Nullable ItemCondition<? super T> condition,
                     @Nullable DisplayModifier<? super T> displayModifier) {
         this.type = type;
-        this.icon = icon.copy();
+        this.icon = icon;
         this.slots = Arrays.copyOf(slots, slots.length);
         this.action = action;
         this.condition = condition;
         this.displayModifier = displayModifier;
     }
 
-    public static <T extends MenuContext> ButtonItemBuilder<T> button(NightItem icon) {
+    public static <T extends MenuContext> ButtonItemBuilder<T> button(ItemStackTemplate icon) {
         return new ButtonItemBuilder<>(icon);
     }
 
-    public static <T extends MenuContext> CustomItemBuilder<T> custom(NightItem icon) {
+    public static <T extends MenuContext> CustomItemBuilder<T> custom(ItemStackTemplate icon) {
         return new CustomItemBuilder<>(icon);
     }
 
@@ -63,18 +63,12 @@ public final class MenuItem<T extends MenuContext> {
         return this.condition == null || this.condition.canSeenBy(viewer, context);
     }
 
-    public void modifyDisplay(ViewerContext<T> context, NightItem item) {
-        if (this.displayModifier != null) {
-            this.displayModifier.modify(context, item);
-        }
-    }
-
     public ItemType getType() {
         return this.type;
     }
 
-    public NightItem getIcon() {
-        return this.icon.copy();
+    public ItemStackTemplate getIcon() {
+        return this.icon;
     }
 
     public int[] getSlots() {

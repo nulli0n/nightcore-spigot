@@ -25,6 +25,8 @@ public class ViewerContext<T extends MenuContext> {
     private int  totalPages;
     private long nextClickIn;
 
+    private boolean closeRequested;
+
     private boolean refreshRequired;
     private long    refreshTicksLeft;
 
@@ -119,6 +121,14 @@ public class ViewerContext<T extends MenuContext> {
 
     public void clearClickCooldown() {
         this.setNextClickIn(0L);
+    }
+
+    public boolean isCloseRequested() {
+        return this.closeRequested;
+    }
+
+    public void setCloseRequested(boolean closeRequested) {
+        this.closeRequested = closeRequested;
     }
 
     public boolean isRefreshRequired() {

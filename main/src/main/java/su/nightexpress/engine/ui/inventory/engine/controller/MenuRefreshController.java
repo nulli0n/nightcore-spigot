@@ -40,15 +40,22 @@ public class MenuRefreshController extends BaseTaskController {
         for (InventoryViewer<?> viewer : this.sessionManager.getSessions()) {
             ViewerContext<?> context = viewer.getContext();
 
-            if (context.getMenu().getSettings().refreshInterval() > 0) {
-                if (context.tickRefresh()) {
-                    context.setRefreshRequired(true);
-
-                    this.renderer.render(viewer);
-
-                    context.setRefreshRequired(false);
-                }
-            }
+            this.tickMenu(viewer, context);
         }
+    }
+
+    private void tickMenu(InventoryViewer<?> viewer, ViewerContext<?> context) {
+        int refreshInterval = context.getMenu().getSettings().refreshInterval();
+        if (refreshInterval <= 0) return;
+        if (!context.tickRefresh()) return;
+
+        if (context.isCloseRequested()) {
+            viewer.getPlayer().closeInventory();
+            return;
+        }
+
+        context.setRefreshRequired(true);
+        this.renderer.render(viewer);
+        context.setRefreshRequired(false);
     }
 }
