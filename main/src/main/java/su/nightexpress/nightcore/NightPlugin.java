@@ -16,7 +16,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.permissions.Permission;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -408,7 +407,16 @@ public abstract class NightPlugin extends JavaPlugin implements NightCorePlugin 
 
     @Override
     public void extractResources(String jarPath) {
-        this.extractResources(jarPath, this.dataPath().resolve(jarPath));
+        String normalizedJarPath = jarPath;
+
+        if (normalizedJarPath.startsWith("/")) {
+            normalizedJarPath = normalizedJarPath.substring(1);
+        }
+        if (normalizedJarPath.endsWith("/")) {
+            normalizedJarPath = normalizedJarPath.substring(0, normalizedJarPath.length() - 1);
+        }
+
+        this.extractResources(jarPath, this.dataPath().resolve(normalizedJarPath));
     }
 
     @Override
