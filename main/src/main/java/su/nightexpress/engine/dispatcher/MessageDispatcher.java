@@ -5,12 +5,98 @@ import java.util.Collection;
 import org.bukkit.command.CommandSender;
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.locale.LocaleKey;
 import su.nightexpress.engine.locale.type.LocalizedMessage;
 import su.nightexpress.engine.placeholder.PlaceholderApplier;
 import su.nightexpress.nightcore.util.placeholder.PlaceholderContext;
 
 @NullMarked
 public interface MessageDispatcher {
+
+    // ------------ BY LOCALE KEYS ------------ //
+
+    default void send(LocaleKey<LocalizedMessage> locale, CommandSender target) {
+        this.send(locale.get(), target);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, CommandSender target, PlaceholderApplier applier) {
+        this.send(locale.get(), target, applier);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, CommandSender target, PlaceholderContext context) {
+        this.send(locale.get(), target, context);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Prefixed prefixed, CommandSender target) {
+        this.send(locale.get(), prefixed, target);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Prefixed prefixed, CommandSender target,
+                      PlaceholderApplier applier) {
+        this.send(locale.get(), prefixed, target, applier);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Prefixed prefixed, CommandSender target,
+                      PlaceholderContext context) {
+        this.send(locale.get(), prefixed, target, context);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Collection<? extends CommandSender> targets) {
+        this.send(locale.get(), targets);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Collection<? extends CommandSender> targets,
+                      PlaceholderApplier applier) {
+        this.send(locale.get(), targets, applier);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Collection<? extends CommandSender> targets,
+                      PlaceholderContext context) {
+        this.send(locale.get(), targets, context);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Prefixed prefixed,
+                      Collection<? extends CommandSender> targets) {
+        this.send(locale.get(), prefixed, targets);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Prefixed prefixed,
+                      Collection<? extends CommandSender> targets,
+                      PlaceholderApplier applier) {
+        this.send(locale.get(), prefixed, targets, applier);
+    }
+
+    default void send(LocaleKey<LocalizedMessage> locale, Prefixed prefixed,
+                      Collection<? extends CommandSender> targets,
+                      PlaceholderContext context) {
+        this.send(locale.get(), prefixed, targets, context);
+    }
+
+    default void broadcast(LocaleKey<LocalizedMessage> locale) {
+        this.broadcast(locale.get());
+    }
+
+    default void broadcast(LocaleKey<LocalizedMessage> locale, PlaceholderApplier applier) {
+        this.broadcast(locale.get(), applier);
+    }
+
+    default void broadcast(LocaleKey<LocalizedMessage> locale, PlaceholderContext context) {
+        this.broadcast(locale.get(), context);
+    }
+
+    default void broadcast(LocaleKey<LocalizedMessage> locale, Prefixed prefixed) {
+        this.broadcast(locale.get(), prefixed);
+    }
+
+    default void broadcast(LocaleKey<LocalizedMessage> locale, Prefixed prefixed, PlaceholderApplier applier) {
+        this.broadcast(locale.get(), prefixed, applier);
+    }
+
+    default void broadcast(LocaleKey<LocalizedMessage> locale, Prefixed prefixed, PlaceholderContext context) {
+        this.broadcast(locale.get(), prefixed, context);
+    }
+
+    // ------------ BY LOCALIZED MESSAGES ------------ //
 
     void send(LocalizedMessage message, CommandSender target);
 

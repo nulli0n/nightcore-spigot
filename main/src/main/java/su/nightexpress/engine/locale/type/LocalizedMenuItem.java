@@ -20,7 +20,11 @@ public record LocalizedMenuItem(String name, List<String> lore) {
         return new LocalizedMenuItem(name, List.of(lore));
     }
 
-    public static class Builder {
+    public static Builder builder(String name) {
+        return new Builder(name);
+    }
+
+    public static final class Builder {
 
         private final List<String> lore;
 
@@ -33,6 +37,8 @@ public record LocalizedMenuItem(String name, List<String> lore) {
             this.lore = new ArrayList<>();
             this.accentColor = TagWrappers.COLOR.with("#FFFF55");
             this.loreColor = TagWrappers.GRAY;
+
+            this.name(name); // Apply formatting to the name using the accent color
         }
 
         public LocalizedMenuItem build() {
