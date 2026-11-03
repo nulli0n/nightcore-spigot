@@ -1,63 +1,61 @@
 package su.nightexpress.nightcore.integration.item.codec;
 
 import org.jspecify.annotations.NullMarked;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
 import su.nightexpress.nightcore.config.FileConfig;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodecs;
 import su.nightexpress.nightcore.configuration.exception.CodecReadException;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.integration.item.ItemBridge;
+import su.nightexpress.nightcore.integration.item.ItemProvider;
 import su.nightexpress.nightcore.integration.item.ItemProviderKeys;
-import su.nightexpress.nightcore.integration.item.dummy.DummyItem;
-import su.nightexpress.nightcore.integration.item.registry.RegisteredItemProvider;
+import su.nightexpress.nightcore.integration.item.ParametizedAdaptedItem;
+import su.nightexpress.nightcore.integration.item.data.ItemData;
 
 @NullMarked
-public final class AdaptedItemCodec {
+public final class AdaptedItemCodec implements ConfigCodec<AdaptedItem> {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(AdaptedItemCodec.class);
+    public static final AdaptedItemCodec INSTANCE = new AdaptedItemCodec();
 
-    private AdaptedItemCodec() {
+    private static final String PROVIDER_KEY = ".provider";
+
+    @Override
+    public AdaptedItem read(FileConfig config, String path) throws CodecReadException {
+        if (config.contains(path + ".Provider")) {
+            String oldProviderId = config.get(path + ".Provider", ConfigCodecs.STRING);
+            config.set(path + PROVIDER_KEY, oldProviderId);
+            config.remove(path + ".Provider");
+        }
+
+        String providerId = config.getString(path + PROVIDER_KEY, ItemProviderKeys.BUKKIT);
+
+        ItemProvider<?> provider = ItemBridge.get().findById(providerId)
+            .orElseThrow(() -> new CodecReadException("Unknown provider '" + providerId + "' at path: " + path));
+
+        return readWithProvider(config, path, provider);
     }
 
-    public static AdaptedItem read(FileConfig config, String path) {
-        String providerId = config.getOrSet(path + ".Provider", ConfigCodecs.STRING, ItemProviderKeys.BUKKIT);
-        RegisteredItemProvider<?> entry = ItemBridge.get().getRegisteredProvider(providerId);
+    private <D extends ItemData> AdaptedItem readWithProvider(FileConfig config,
+                                                              String path,
+                                                              ItemProvider<D> provider) throws CodecReadException {
+        D data = provider.getDataCodec().read(config, path);
+        return new ParametizedAdaptedItem<>(provider, data);
+    }
 
-        if (entry == null) {
-            return DummyItem.INSTANCE;
-        }
-
-        try {
-            return entry.codec().read(config, path);
-        }
-        catch (CodecReadException exception) {
-            LOGGER.error("Failed to read AdaptedItem at path {} in config {}",
-                path, config.getPath().getFileName(), exception
-            );
-            return DummyItem.INSTANCE;
+    @Override
+    public void write(FileConfig config, String path, AdaptedItem item) {
+        if (item instanceof ParametizedAdaptedItem<?> typedItem) {
+            config.set(path + PROVIDER_KEY, typedItem.getProviderId());
+            this.writeCaptured(config, path, typedItem);
         }
     }
 
-    public static void write(FileConfig config, String path, AdaptedItem item) {
-        if (item instanceof DummyItem) {
-            return;
-        }
-
-        String providerId = item.getProviderId();
-        RegisteredItemProvider<?> entry = ItemBridge.get().getRegisteredProvider(providerId);
-        if (entry != null) {
-            config.set(path + ".Provider", providerId);
-
-            @SuppressWarnings("unchecked") ConfigCodec<AdaptedItem> codec = (ConfigCodec<AdaptedItem>) entry.codec();
-            codec.write(config, path, item);
-        }
-        else {
-            LOGGER.warn("Failed to write AdaptedItem at path {} in config {}: provider {} is not registered",
-                path, config.getPath().getFileName(), providerId
-            );
-        }
+    private <D extends ItemData> void writeCaptured(FileConfig config,
+                                                    String path,
+                                                    ParametizedAdaptedItem<D> item) {
+        ItemProvider<D> provider = item.getProvider();
+        D data = item.getData();
+        provider.getDataCodec().write(config, path, data);
     }
 }

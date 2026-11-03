@@ -5,13 +5,15 @@ import java.util.Optional;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 import su.nightexpress.nightcore.integration.item.ItemProvider;
 import su.nightexpress.nightcore.integration.item.ItemProviderKeys;
+import su.nightexpress.nightcore.integration.item.data.ItemSnbtData;
+import su.nightexpress.nightcore.integration.item.data.codec.ItemSnbtDataCodec;
 import su.nightexpress.nightcore.util.ItemTag;
 
 @NullMarked
-public class BukkitItemProvider implements ItemProvider {
+public class BukkitItemProvider implements ItemProvider<ItemSnbtData> {
 
     public static final BukkitItemProvider INSTANCE = new BukkitItemProvider();
 
@@ -31,8 +33,35 @@ public class BukkitItemProvider implements ItemProvider {
     }
 
     @Override
-    public Optional<AdaptedItem> wrapItem(ItemStack itemStack) {
+    public Optional<ItemStack> createItemStack(ItemSnbtData data) {
+        return data.tag().createOptional();
+    }
+
+    @Override
+    public Optional<ItemSnbtData> extractData(ItemStack itemStack) {
         ItemTag tag = ItemTag.of(itemStack);
-        return Optional.of(new BukkitItem(tag));
+        int amount = itemStack.getAmount();
+
+        return Optional.of(new ItemSnbtData(tag, amount));
+    }
+
+    @Override
+    public ConfigCodec<ItemSnbtData> getDataCodec() {
+        return ItemSnbtDataCodec.INSTANCE;
+    }
+
+    @Override
+    public Class<ItemSnbtData> getDataType() {
+        return ItemSnbtData.class;
+    }
+
+    @Override
+    public boolean isValid(ItemSnbtData data) {
+        return this.createItemStack(data).isPresent();
+    }
+
+    @Override
+    public boolean matches(ItemStack itemStack, ItemSnbtData data) {
+        return this.createItemStack(data).map(itemStack::isSimilar).orElse(false);
     }
 }
