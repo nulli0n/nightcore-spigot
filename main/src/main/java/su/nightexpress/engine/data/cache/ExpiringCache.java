@@ -1,135 +1,64 @@
 package su.nightexpress.engine.data.cache;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.data.OwnableData;
+import su.nightexpress.engine.data.KeyedData;
+import su.nightexpress.engine.data.key.DataKey;
 
 @NullMarked
-public class ExpiringCache<P, K, V extends OwnableData<P, K>> {
+public abstract class ExpiringCache<D extends DataKey, V extends KeyedData<D>> {
 
-    private final Map<P, Map<K, CacheEntry<V>>> cacheMap = new ConcurrentHashMap<>();
+    protected final Duration timeToLive;
 
-    private final Duration timeToLive;
-
-    public ExpiringCache(Duration timeToLive) {
+    protected ExpiringCache(Duration timeToLive) {
         this.timeToLive = timeToLive;
     }
 
-    public void clear() {
-        this.cacheMap.clear();
+    protected CacheEntry<V> createPermanentEntry(V value) {
+        return CacheEntry.permanent(value);
+    }
+
+    protected CacheEntry<V> createTemporaryEntry(V value) {
+        return CacheEntry.expiringAfter(value, this.timeToLive);
     }
 
     public void putPermanent(V value) {
-        this.put(value, new CacheEntry<V>(value, -1L));
+        this.putEntry(value.getKey(), this.createPermanentEntry(value));
     }
 
     public void putTemporary(V value) {
-        long expiresAt = System.currentTimeMillis() + this.timeToLive.toMillis();
-        this.put(value, new CacheEntry<V>(value, expiresAt));
+        this.putEntry(value.getKey(), this.createTemporaryEntry(value));
     }
 
-    private void put(V value, CacheEntry<V> entry) {
-        this.cacheMap.computeIfAbsent(value.getParentId(), p -> new ConcurrentHashMap<>()).put(value.getKey(), entry);
+    protected abstract void putEntry(D key, CacheEntry<V> entry);
+
+    protected abstract Optional<CacheEntry<V>> getEntry(D key);
+
+    public Optional<V> get(D key) {
+        return this.getEntry(key).map(CacheEntry::payload);
     }
 
-    public List<V> getAllByParent(P parentId) {
-        Map<K, CacheEntry<V>> parentMap = this.cacheMap.get(parentId);
-        if (parentMap == null) return List.of();
-
-        parentMap.values().removeIf(CacheEntry::isExpired);
-        if (parentMap.isEmpty()) {
-            this.cacheMap.remove(parentId);
-        }
-
-        return parentMap.values().stream().map(CacheEntry::payload).toList();
-    }
-
-    public List<V> getAllByKey(K key) {
-        List<V> list = new ArrayList<>();
-
-        for (P parentKey : this.cacheMap.keySet()) {
-            this.getAllByParent(parentKey).stream()
-                .filter(data -> data.getKey().equals(key))
-                .forEach(list::add);
-        }
-
-        return list;
-    }
-
-    public Optional<V> get(P parentId, K key) {
-        return this.getEntry(parentId, key).map(CacheEntry::payload);
-    }
-
-    private Optional<CacheEntry<V>> getEntry(P parentId, K key) {
-        Map<K, CacheEntry<V>> parentMap = this.cacheMap.get(parentId);
-        if (parentMap == null) {
-            return Optional.empty();
-        }
-
-        CacheEntry<V> entry = parentMap.get(key);
-        if (entry == null) {
-            return Optional.empty();
-        }
-
-        if (entry.isExpired()) {
-            parentMap.remove(key, entry);
-            if (parentMap.isEmpty()) {
-                this.cacheMap.remove(parentId, parentMap);
-            }
-            return Optional.empty();
-        }
-
-        return Optional.of(entry);
-    }
+    public abstract List<V> getAll();
 
     public void remove(V data) {
-        this.remove(data.getParentId(), data.getKey());
+        this.remove(data.getKey());
     }
 
-    public void remove(P parentId, K key) {
-        Map<K, CacheEntry<V>> parentMap = this.cacheMap.get(parentId);
-        if (parentMap != null) {
-            parentMap.remove(key);
-            if (parentMap.isEmpty()) {
-                this.cacheMap.remove(parentId, parentMap);
-            }
-        }
-    }
+    public abstract void remove(D key);
 
-    public void removeAllForParent(P parentId) {
-        this.cacheMap.remove(parentId);
-    }
+    public abstract void clear();
 
     /**
-     * Updates the payload of an existing cache entry while perfectly preserving
-     * its current Time-To-Live (TTL) strategy and expiration timestamp.
-     * 
-     * @return true if the entry was present and updated, false otherwise.
+     * Atomically updates the payload of an existing non-expired cache entry
+     * while preserving its expiration timestamp.
      */
-    public boolean updateIfPresent(V value) {
-        P parentId = value.getParentId();
+    public abstract boolean updateIfPresent(V value);
 
-        Map<K, CacheEntry<V>> parentMap = this.cacheMap.get(parentId);
-        if (parentMap == null) return false;
-
-        K key = value.getKey();
-
-        CacheEntry<V> existing = this.getEntry(parentId, key).orElse(null);
-        if (existing == null) return false;
-
-        // Inherit the exact expiration timestamp from the existing entry
-        parentMap.put(key, new CacheEntry<>(value, existing.expiresAtEpoch()));
-        return true;
-    }
-
-    public boolean contains(P parentId, K key) {
-        return this.get(parentId, key).isPresent();
+    public boolean contains(D key) {
+        return this.getEntry(key).isPresent();
     }
 }
