@@ -4,11 +4,13 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.profile.PlayerProfile;
 import org.bukkit.profile.PlayerTextures;
-import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.nightcore.bridge.wrap.NightProfile;
 
@@ -18,6 +20,15 @@ public class SpigotProfile implements NightProfile {
 
     public SpigotProfile(PlayerProfile backend) {
         this.backend = backend;
+    }
+
+    @Override
+    public void apply(@NonNull ItemStack itemStack) {
+        ItemMeta meta = itemStack.getItemMeta();
+        if (meta instanceof SkullMeta skullMeta) {
+            this.apply(skullMeta);
+            itemStack.setItemMeta(meta);
+        }
     }
 
     @Override
