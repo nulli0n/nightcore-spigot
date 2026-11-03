@@ -17,6 +17,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -335,6 +336,19 @@ public class FileConfig extends YamlConfiguration {
             this.logger.warning("Failed to read at " + path + ": " + exception.getMessage());
             return null;
         }
+    }
+
+    public <T> T getOr(String path, ConfigCodec<T> codec, T defaultValue) {
+        T value = this.get(path, codec);
+        return value == null ? defaultValue : value;
+    }
+
+    public <T> Optional<T> getOptional(String path, ConfigCodec<T> codec) {
+        return Optional.ofNullable(this.get(path, codec));
+    }
+
+    public <T> Optional<T> getOptional(String path, Class<T> type) {
+        return Optional.ofNullable(this.get(path, type));
     }
 
     @Deprecated
