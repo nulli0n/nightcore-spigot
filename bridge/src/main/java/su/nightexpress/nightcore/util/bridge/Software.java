@@ -221,9 +221,24 @@ public interface Software {
     void setCustomName(ItemMeta meta, @Nullable NightComponent name);
 
     @Nullable
+    String getItemName(ItemStack itemStack);
+
+    void setItemName(ItemStack itemStack, @Nullable NightComponent name);
+
+    @Nullable
+    List<String> getLore(ItemStack itemStack);
+
+    void setLore(ItemStack itemStack, @Nullable List<NightComponent> lore);
+
+    @Nullable
+    String getDisplayName(ItemStack itemStack);
+
+    void setDisplayName(ItemStack itemStack, @Nullable NightComponent name);
+
+    @Nullable
     String getItemName(ItemMeta meta);
 
-    void setItemName(ItemMeta meta, NightComponent name);
+    void setItemName(ItemMeta meta, @Nullable NightComponent name);
 
     @Nullable
     List<String> getLore(ItemMeta meta);

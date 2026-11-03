@@ -23,6 +23,7 @@ import org.bukkit.profile.PlayerProfile;
 import org.bukkit.profile.PlayerTextures;
 import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
@@ -35,21 +36,22 @@ import su.nightexpress.nightcore.util.profile.PlayerProfiles;
 import su.nightexpress.nightcore.util.text.night.NightMessage;
 import su.nightexpress.nightcore.util.text.night.ParserUtils;
 
+@NullMarked
 public class ItemUtil {
 
     public static final String TEXTURES_HOST = "http://textures.minecraft.net/texture/";
 
-    public static void editMeta(@NonNull ItemStack item, @NonNull Consumer<ItemMeta> consumer) {
+    public static void editMeta(ItemStack item, Consumer<ItemMeta> consumer) {
         Software.get().editMeta(item, consumer);
     }
 
-    public static <T extends ItemMeta> void editMeta(@NonNull ItemStack item, @NonNull Class<T> clazz,
-                                                     @NonNull Consumer<T> consumer) {
+    public static <T extends ItemMeta> void editMeta(ItemStack item, Class<T> clazz,
+                                                     Consumer<T> consumer) {
         Software.get().editMeta(item, clazz, consumer);
     }
 
-    @NonNull
-    public static String getNameSerialized(@NonNull ItemStack itemStack) {
+
+    public static String getNameSerialized(ItemStack itemStack) {
         ItemMeta meta = itemStack.getItemMeta();
         String metaName = meta == null ? null : getNameSerialized(meta);
         if (metaName != null) return metaName;
@@ -58,7 +60,7 @@ public class ItemUtil {
     }
 
     @Nullable
-    public static String getDisplayNameSerialized(@NonNull ItemStack itemStack) {
+    public static String getDisplayNameSerialized(ItemStack itemStack) {
         ItemMeta meta = itemStack.getItemMeta();
         if (meta == null) return null;
 
@@ -66,183 +68,206 @@ public class ItemUtil {
     }
 
     @Nullable
-    public static String getNameSerialized(@NonNull ItemMeta meta) {
+    public static String getNameSerialized(ItemMeta meta) {
         String customName = getCustomNameSerialized(meta);
         if (customName != null) return customName;
 
         return getItemNameSerialized(meta);
     }
 
-    @NonNull
+
     @Deprecated
-    public static String getItemName(@NonNull ItemStack item) {
+    public static String getItemName(ItemStack item) {
         return getNameSerialized(item);
     }
 
     @Nullable
     @Deprecated
-    public static String getItemName(@NonNull ItemMeta meta) {
+    public static String getItemName(ItemMeta meta) {
         return getNameSerialized(meta);
     }
 
-    @NonNull
+
     @Deprecated
-    public static String getSerializedName(@NonNull ItemStack item) {
+    public static String getSerializedName(ItemStack item) {
         return getNameSerialized(item);
     }
 
     @Nullable
     @Deprecated
-    public static String getSerializedName(@NonNull ItemMeta meta) {
+    public static String getSerializedName(ItemMeta meta) {
         return getNameSerialized(meta);
     }
 
     @Nullable
     @Deprecated
-    public static String getSerializedDisplayName(@NonNull ItemMeta meta) {
+    public static String getSerializedDisplayName(ItemMeta meta) {
         return getCustomNameSerialized(meta);
     }
 
     @Nullable
     @Deprecated
-    public static String getSerializedItemName(@NonNull ItemMeta meta) {
+    public static String getSerializedItemName(ItemMeta meta) {
         return getItemNameSerialized(meta);
     }
 
-    @NonNull
+
     @Deprecated
-    public static List<String> getSerializedLore(@NonNull ItemStack item) {
+    public static List<String> getSerializedLore(ItemStack item) {
         return getLoreSerialized(item);
     }
 
-    @NonNull
+
     @Deprecated
-    public static List<String> getSerializedLore(@NonNull ItemMeta meta) {
+    public static List<String> getSerializedLore(ItemMeta meta) {
         return getLoreSerialized(meta);
     }
 
     @Deprecated
-    public static void setDisplayName(@NonNull ItemMeta meta, @NonNull String name) {
+    public static void setDisplayName(ItemMeta meta, String name) {
         setCustomName(meta, name);
     }
 
     @Nullable
-    public static String getCustomNameSerialized(@NonNull ItemStack itemStack) {
+    public static String getCustomNameSerialized(ItemStack itemStack) {
+        if (Version.isPaper()) {
+            return Software.get().getDisplayName(itemStack);
+        }
         ItemMeta meta = itemStack.getItemMeta();
         return meta == null ? null : getCustomNameSerialized(meta);
     }
 
     @Nullable
-    public static String getCustomNameSerialized(@NonNull ItemMeta meta) {
+    public static String getCustomNameSerialized(ItemMeta meta) {
         return Software.get().getCustomName(meta);
     }
 
-    public static void setCustomName(@NonNull ItemStack itemStack, @NonNull String name) {
+    public static void setCustomName(ItemStack itemStack, String name) {
+        if (Version.isPaper()) {
+            Software.get().setDisplayName(itemStack, NightMessage.parse(name));
+            return;
+        }
         editMeta(itemStack, meta -> setCustomName(meta, name));
     }
 
-    public static void setCustomName(@NonNull ItemMeta meta, @NonNull String name) {
+    public static void setCustomName(ItemMeta meta, String name) {
         Software.get().setCustomName(meta, NightMessage.parse(name));
     }
 
-    public static void setCustomName(@NonNull ItemMeta meta, @Nullable NightComponent name) {
+    public static void setCustomName(ItemMeta meta, @Nullable NightComponent name) {
         Software.get().setCustomName(meta, name);
     }
 
     @Nullable
-    public static String getItemNameSerialized(@NonNull ItemStack itemStack) {
+    public static String getItemNameSerialized(ItemStack itemStack) {
+        if (Version.isPaper()) {
+            return Software.get().getItemName(itemStack);
+        }
         ItemMeta meta = itemStack.getItemMeta();
         return meta == null ? null : getItemNameSerialized(meta);
     }
 
     @Nullable
-    public static String getItemNameSerialized(@NonNull ItemMeta meta) {
+    public static String getItemNameSerialized(ItemMeta meta) {
         return Software.get().getItemName(meta);
     }
 
-    public static void setItemName(@NonNull ItemStack itemStack, @NonNull String name) {
+    public static void setItemName(ItemStack itemStack, @Nullable String name) {
+        if (Version.isPaper()) {
+            Software.get().setItemName(itemStack, name == null ? null : NightMessage.parse(name));
+            return;
+        }
         editMeta(itemStack, meta -> setItemName(meta, name));
     }
 
-    public static void setItemName(@NonNull ItemMeta meta, @NonNull String name) {
-        Software.get().setItemName(meta, NightMessage.parse(name));
+    public static void setItemName(ItemMeta meta, @Nullable String name) {
+        Software.get().setItemName(meta, name == null ? null : NightMessage.parse(name));
     }
 
-    @NonNull
+
     @Deprecated
-    public static List<String> getLore(@NonNull ItemStack item) {
+    public static List<String> getLore(ItemStack item) {
         ItemMeta meta = item.getItemMeta();
         return (meta == null || meta.getLore() == null) ? new ArrayList<>() : meta.getLore();
     }
 
-    @NonNull
-    public static List<String> getLoreSerialized(@NonNull ItemStack itemStack) {
+
+    public static List<String> getLoreSerialized(ItemStack itemStack) {
+        if (Version.isPaper()) {
+            List<String> lore = Software.get().getLore(itemStack);
+            return lore == null ? new ArrayList<>() : lore;
+        }
         ItemMeta meta = itemStack.getItemMeta();
         return meta == null ? new ArrayList<>() : getLoreSerialized(meta);
     }
 
-    @NonNull
-    public static List<String> getLoreSerialized(@NonNull ItemMeta meta) {
+
+    public static List<String> getLoreSerialized(ItemMeta meta) {
         List<String> lore = Software.get().getLore(meta);
         return lore == null ? new ArrayList<>() : lore;
     }
 
-    public static void setLore(@NonNull ItemStack itemStack, @NonNull List<String> lore) {
+    public static void setLore(ItemStack itemStack, @Nullable List<String> lore) {
+        if (Version.isPaper()) {
+            Software.get().setLore(itemStack, lore == null ? null : lore.stream().map(NightMessage::parse).toList());
+            return;
+        }
         editMeta(itemStack, meta -> setLore(meta, lore));
     }
 
-    public static void setLore(@NonNull ItemMeta meta, @NonNull List<String> lore) {
+    public static void setLore(ItemMeta meta, @Nullable List<String> lore) {
         // It seems that direct '\n' usage is not supported for item meta anymore since ~1.21.7.
-        setItemLore(meta, Lists.modify(ParserUtils.breakDownLineSplitters(lore), NightMessage::parse));
+        setItemLore(meta, lore == null ? null : Lists.modify(ParserUtils.breakDownLineSplitters(lore),
+            NightMessage::parse));
     }
 
-    public static void setItemLore(@NonNull ItemMeta meta, @NonNull List<NightComponent> lore) {
+    public static void setItemLore(ItemMeta meta, @Nullable List<NightComponent> lore) {
         Software.get().setLore(meta, lore);
     }
 
     @Deprecated
-    public static void hideAttributes(@NonNull ItemStack itemStack) {
+    public static void hideAttributes(ItemStack itemStack) {
         Software.get().hideComponents(itemStack);
     }
 
-    public static void setCustomModelData(@NonNull ItemStack itemStack, float data) {
+    public static void setCustomModelData(ItemStack itemStack, float data) {
         ItemUtil.editMeta(itemStack, meta -> setCustomModelData(meta, data));
     }
 
-    public static void setCustomModelData(@NonNull ItemMeta meta, float data) {
+    public static void setCustomModelData(ItemMeta meta, float data) {
         CustomModelDataComponent component = meta.getCustomModelDataComponent();
         component.setFloats(Lists.newList(data));
         meta.setCustomModelDataComponent(component);
     }
 
     @Nullable
-    public static Float getCustomModelData(@NonNull ItemStack itemStack) {
+    public static Float getCustomModelData(ItemStack itemStack) {
         ItemMeta meta = itemStack.getItemMeta();
         return meta == null ? null : getCustomModelData(meta);
     }
 
     @Nullable
-    public static Float getCustomModelData(@NonNull ItemMeta meta) {
+    public static Float getCustomModelData(ItemMeta meta) {
         List<Float> floats = meta.getCustomModelDataComponent().getFloats();
         return floats.isEmpty() ? null : floats.getFirst();
     }
 
-    @NonNull
+
     @Deprecated
-    public static ItemStack createCustomHead(@NonNull String texture) {
+    public static ItemStack createCustomHead(String texture) {
         ItemStack item = new ItemStack(Material.PLAYER_HEAD);
         setSkullTexture(item, texture);
         return item;
     }
 
-    @NonNull
+
     @Deprecated
-    public static ItemStack getSkinHead(@NonNull String texture) {
+    public static ItemStack getSkinHead(String texture) {
         return getCustomHead(texture);
     }
 
-    @NonNull
-    public static ItemStack getCustomHead(@NonNull String texture) {
+
+    public static ItemStack getCustomHead(String texture) {
         ItemStack item = new ItemStack(Material.PLAYER_HEAD);
         setProfileBySkinURL(item, texture);
         return item;
@@ -250,7 +275,7 @@ public class ItemUtil {
 
     @Nullable
     @Deprecated
-    public static PlayerProfile createSkinProfile(@NonNull String urlData) {
+    public static PlayerProfile createSkinProfile(String urlData) {
         if (urlData.isBlank()) return null;
 
         String name = urlData.substring(0, 16);
@@ -277,35 +302,35 @@ public class ItemUtil {
     }
 
     @Deprecated
-    public static void setHeadSkin(@NonNull ItemStack item, @NonNull String urlData) {
+    public static void setHeadSkin(ItemStack item, String urlData) {
         setProfileBySkinURL(item, urlData);
     }
 
     @Nullable
     @Deprecated
-    public static String getHeadSkin(@NonNull ItemStack item) {
+    public static String getHeadSkin(ItemStack item) {
         return getProfileSkinURL(item);
     }
 
     @Nullable
-    public static NightProfile getOwnerProfile(@NonNull ItemStack itemStack) {
+    public static NightProfile getOwnerProfile(ItemStack itemStack) {
         return Software.get().getOwnerProfile(itemStack);
     }
 
     @Nullable
-    public static String getProfileSkinURL(@NonNull ItemStack itemStack) {
+    public static String getProfileSkinURL(ItemStack itemStack) {
         NightProfile profile = getOwnerProfile(itemStack);
         if (profile == null) return null;
 
         return PlayerProfiles.getProfileSkinURL(profile);
     }
 
-    public static void setSkinURL(@NonNull ItemStack itemStack, @NonNull String urlData) {
+    public static void setSkinURL(ItemStack itemStack, String urlData) {
         editMeta(itemStack, SkullMeta.class,
             skullMeta -> PlayerProfiles.createStaticTexturedProfile(urlData).apply(skullMeta));
     }
 
-    public static void setProfileBySkinURL(@NonNull ItemStack itemStack, @NonNull String urlData) {
+    public static void setProfileBySkinURL(ItemStack itemStack, String urlData) {
         CachedProfile profile = PlayerProfiles.createProfileBySkinURL(urlData);
         if (profile == null) return;
 
@@ -313,7 +338,7 @@ public class ItemUtil {
     }
 
     @Deprecated
-    public static void setSkullTexture(@NonNull ItemStack item, @NonNull String value) {
+    public static void setSkullTexture(ItemStack item, String value) {
         if (item.getType() != Material.PLAYER_HEAD) return;
 
         try {
@@ -332,101 +357,101 @@ public class ItemUtil {
         }
     }
 
-    public static boolean isTool(@NonNull ItemStack item) {
+    public static boolean isTool(ItemStack item) {
         return isAxe(item) || isHoe(item) || isPickaxe(item) || isShovel(item);
     }
 
-    public static boolean isArmor(@NonNull ItemStack item) {
+    public static boolean isArmor(ItemStack item) {
         return isHelmet(item) || isChestplate(item) || isLeggings(item) || isBoots(item);
     }
 
-    public static boolean isBow(@NonNull ItemStack item) {
+    public static boolean isBow(ItemStack item) {
         return item.getType() == Material.BOW || item.getType() == Material.CROSSBOW;
     }
 
-    public static boolean isSword(@NonNull ItemStack item) {
+    public static boolean isSword(ItemStack item) {
         return Tag.ITEMS_SWORDS.isTagged(item.getType());
     }
 
-    public static boolean isAxe(@NonNull ItemStack item) {
+    public static boolean isAxe(ItemStack item) {
         return Tag.ITEMS_AXES.isTagged(item.getType());
     }
 
     @Deprecated
-    public static boolean isTrident(@NonNull ItemStack item) {
+    public static boolean isTrident(ItemStack item) {
         return item.getType() == Material.TRIDENT;
     }
 
-    public static boolean isPickaxe(@NonNull ItemStack item) {
+    public static boolean isPickaxe(ItemStack item) {
         return Tag.ITEMS_PICKAXES.isTagged(item.getType());
     }
 
-    public static boolean isShovel(@NonNull ItemStack item) {
+    public static boolean isShovel(ItemStack item) {
         return Tag.ITEMS_SHOVELS.isTagged(item.getType());
     }
 
-    public static boolean isHoe(@NonNull ItemStack item) {
+    public static boolean isHoe(ItemStack item) {
         return Tag.ITEMS_HOES.isTagged(item.getType());
     }
 
     @Deprecated
-    public static boolean isElytra(@NonNull ItemStack item) {
+    public static boolean isElytra(ItemStack item) {
         return item.getType() == Material.ELYTRA;
     }
 
     @Deprecated
-    public static boolean isFishingRod(@NonNull ItemStack item) {
+    public static boolean isFishingRod(ItemStack item) {
         return item.getType() == Material.FISHING_ROD;
     }
 
-    public static boolean isHelmet(@NonNull ItemStack item) {
+    public static boolean isHelmet(ItemStack item) {
         return getEquipmentSlot(item) == EquipmentSlot.HEAD;
     }
 
-    public static boolean isChestplate(@NonNull ItemStack item) {
+    public static boolean isChestplate(ItemStack item) {
         return getEquipmentSlot(item) == EquipmentSlot.CHEST;
     }
 
-    public static boolean isLeggings(@NonNull ItemStack item) {
+    public static boolean isLeggings(ItemStack item) {
         return getEquipmentSlot(item) == EquipmentSlot.LEGS;
     }
 
-    public static boolean isBoots(@NonNull ItemStack item) {
+    public static boolean isBoots(ItemStack item) {
         return getEquipmentSlot(item) == EquipmentSlot.FEET;
     }
 
-    @NonNull
-    public static EquipmentSlot getEquipmentSlot(@NonNull ItemStack item) {
+
+    public static EquipmentSlot getEquipmentSlot(ItemStack item) {
         Material material = item.getType();
         return material.isItem() ? material.getEquipmentSlot() : EquipmentSlot.HAND;
     }
 
     @Nullable
     @Deprecated
-    public static String compress(@NonNull ItemStack item) {
+    public static String compress(ItemStack item) {
         return ItemNbt.compress(item);
     }
 
     @Nullable
     @Deprecated
-    public static ItemStack decompress(@NonNull String compressed) {
+    public static ItemStack decompress(String compressed) {
         return ItemNbt.decompress(compressed);
     }
 
-    @NonNull
+
     @Deprecated
-    public static List<String> compress(@NonNull ItemStack[] items) {
+    public static List<String> compress(ItemStack[] items) {
         return ItemNbt.compress(Arrays.asList(items));
     }
 
-    @NonNull
+
     @Deprecated
-    public static List<String> compress(@NonNull List<ItemStack> items) {
+    public static List<String> compress(List<ItemStack> items) {
         return new ArrayList<>(items.stream().map(ItemNbt::compress).filter(Objects::nonNull).toList());
     }
 
     @Deprecated
-    public static ItemStack[] decompress(@NonNull List<String> list) {
+    public static ItemStack[] decompress(List<String> list) {
         List<ItemStack> items = list.stream().map(ItemNbt::decompress).filter(Objects::nonNull).toList();
         return items.toArray(new ItemStack[list.size()]);
     }

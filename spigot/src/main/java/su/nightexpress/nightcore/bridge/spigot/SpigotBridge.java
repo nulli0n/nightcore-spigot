@@ -478,13 +478,53 @@ public class SpigotBridge implements Software {
         return itemStack;
     }
 
+    @Override
     public void editMeta(ItemStack item, Consumer<ItemMeta> consumer) {
         editItemMeta(item, ItemMeta.class, consumer);
     }
 
+    @Override
     public <T extends ItemMeta> void editMeta(ItemStack item, Class<T> clazz,
                                               Consumer<T> consumer) {
         editItemMeta(item, clazz, consumer);
+    }
+
+
+    @Override
+    public @Nullable String getDisplayName(ItemStack itemStack) {
+        ItemMeta meta = itemStack.getItemMeta();
+        return meta != null && meta.hasDisplayName() ? LegacyColors.plainColors(meta.getDisplayName()) : null;
+    }
+
+    @Override
+    public @Nullable String getItemName(ItemStack itemStack) {
+        ItemMeta meta = itemStack.getItemMeta();
+        return meta != null && meta.hasItemName() ? LegacyColors.plainColors(meta.getItemName()) : null;
+    }
+
+    @Override
+    public void setDisplayName(ItemStack itemStack, @Nullable NightComponent name) {
+        this.editMeta(itemStack, meta -> meta.setDisplayName(name == null ? null : name.toLegacy()));
+    }
+
+    @Override
+    public void setItemName(ItemStack itemStack, @Nullable NightComponent name) {
+        this.editMeta(itemStack, meta -> meta.setItemName(name == null ? null : name.toLegacy()));
+    }
+
+
+    @Override
+    public @Nullable List<String> getLore(ItemStack itemStack) {
+        ItemMeta meta = itemStack.getItemMeta();
+        List<String> lore = meta == null ? null : meta.getLore();
+
+        return lore == null ? lore : Lists.modify(lore, LegacyColors::plainColors);
+    }
+
+    @Override
+    public void setLore(ItemStack itemStack, @Nullable List<NightComponent> lore) {
+        this.editMeta(itemStack, meta -> meta.setLore(lore == null ? null : lore.stream().map(NightComponent::toLegacy)
+            .toList()));
     }
 
     @Override
@@ -505,8 +545,8 @@ public class SpigotBridge implements Software {
     }
 
     @Override
-    public void setItemName(ItemMeta meta, NightComponent name) {
-        meta.setItemName(name.toLegacy());
+    public void setItemName(ItemMeta meta, @Nullable NightComponent name) {
+        meta.setItemName(name == null ? null : name.toLegacy());
     }
 
     @Override
@@ -554,6 +594,7 @@ public class SpigotBridge implements Software {
         hideSpigotComponents(itemStack, this.commonFlagsToHide);
     }
 
+    @Override
     public void hideComponents(ItemStack itemStack, Set<String> componentNames) {
         hideComponentsByName(itemStack, componentNames);
     }
