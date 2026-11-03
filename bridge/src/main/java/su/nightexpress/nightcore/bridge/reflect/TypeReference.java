@@ -6,6 +6,7 @@ import java.lang.reflect.Type;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
+@Deprecated
 public abstract class TypeReference<T> {
 
     private final Type type;
