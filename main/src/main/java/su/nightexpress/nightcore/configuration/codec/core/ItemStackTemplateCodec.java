@@ -4,10 +4,10 @@ import java.util.List;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
-import su.nightexpress.engine.bukkit.itemstack.ItemStackDefinition;
-import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItem;
-import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItemCodec;
+import su.nightexpress.engine0.bukkit.itemstack.ItemStackDefinition;
+import su.nightexpress.engine0.bukkit.itemstack.ItemStackTemplate;
+import su.nightexpress.engine0.bukkit.itemstack.composite.CompositeItem;
+import su.nightexpress.engine0.bukkit.itemstack.composite.CompositeItemCodec;
 import su.nightexpress.nightcore.configuration.codec.DispatchingCodec;
 import su.nightexpress.nightcore.configuration.codec.RuleCodecEntry;
 import su.nightexpress.nightcore.integration.item.AdaptedItem;

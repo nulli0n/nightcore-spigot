@@ -1,0 +1,8 @@
+package su.nightexpress.engine0.data.key;
+
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
+public interface DataKey {
+
+}

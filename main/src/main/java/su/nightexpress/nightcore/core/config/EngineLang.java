@@ -2,13 +2,13 @@ package su.nightexpress.nightcore.core.config;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.locale.LocaleFiles;
-import su.nightexpress.engine.locale.LocaleKey;
-import su.nightexpress.engine.locale.LocaleNamespace;
-import su.nightexpress.engine.locale.factory.LocalizedMenuItems;
-import su.nightexpress.engine.locale.factory.LocalizedMessages;
-import su.nightexpress.engine.locale.type.LocalizedMenuItem;
-import su.nightexpress.engine.locale.type.LocalizedMessage;
+import su.nightexpress.engine0.locale.LocaleFiles;
+import su.nightexpress.engine0.locale.LocaleKey;
+import su.nightexpress.engine0.locale.LocaleNamespace;
+import su.nightexpress.engine0.locale.factory.LocalizedMenuItems;
+import su.nightexpress.engine0.locale.factory.LocalizedMessages;
+import su.nightexpress.engine0.locale.type.LocalizedMenuItem;
+import su.nightexpress.engine0.locale.type.LocalizedMessage;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 import su.nightexpress.nightcore.util.text.night.wrapper.TagWrappers;
 

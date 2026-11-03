@@ -23,7 +23,7 @@ import org.geysermc.floodgate.api.FloodgateApi;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.bukkit.title.BukkitTitle;
+import su.nightexpress.engine0.bukkit.title.BukkitTitle;
 import su.nightexpress.nightcore.NightCore;
 import su.nightexpress.nightcore.bridge.wrap.NightProfile;
 import su.nightexpress.nightcore.integration.permission.PermissionBridge;

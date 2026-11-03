@@ -96,7 +96,7 @@ public class ItemBridgeProvider implements ItemProviderRegistry {
 
     public <D extends ItemData> Optional<AdaptedItem> adapt(ItemStack itemStack, ItemProvider<D> provider) {
         Optional<D> optData = provider.extractData(itemStack);
-        return optData.flatMap(data -> Optional.of(new ParametizedAdaptedItem<>(provider, data)));
+        return optData.flatMap(data -> Optional.of(AdaptedItem.of(provider, data)));
     }
 
     @Deprecated

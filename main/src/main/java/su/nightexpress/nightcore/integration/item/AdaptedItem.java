@@ -2,53 +2,80 @@ package su.nightexpress.nightcore.integration.item;
 
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
+import su.nightexpress.engine0.bukkit.itemstack.ItemStackTemplate;
 import su.nightexpress.nightcore.integration.item.data.ItemData;
 
 @NullMarked
-public interface AdaptedItem extends ItemStackTemplate {
+public final class AdaptedItem implements ItemStackTemplate {
+
+    private final TypedEntry<?> entry;
+
+    private AdaptedItem(TypedEntry<?> entry) {
+        this.entry = entry;
+    }
+
+    public static <D extends ItemData> AdaptedItem of(ItemProvider<D> provider, D data) {
+        return new AdaptedItem(new TypedEntry<>(provider, data));
+    }
+
+    public String getProviderId() {
+        return this.entry.provider().getId();
+    }
+
+    public ItemProvider<?> getProvider() {
+        return this.entry.provider();
+    }
+
+    public ItemData getData() {
+        return this.entry.data();
+    }
+
+    public int getAmount() {
+        return this.entry.data().amount();
+    }
+
+    @Override
+    public @Nullable ItemStack createItem() {
+        return this.entry.createItem();
+    }
+
+    public boolean isChildren(ItemStack itemStack) {
+        return this.entry.matches(itemStack);
+    }
+
+    public boolean isValid() {
+        return this.entry.isValid();
+    }
+
+    public TypedEntry<?> getTypedEntry() {
+        return this.entry;
+    }
 
     /**
-     * Returns the unique identifier of the item provider associated with this adapted item.
-     * 
-     * @return the unique identifier of the item provider
+     * Internal carrier of type <D>, linking the provider and its data without type erasure.
+     * Ensures type safety when creating AdaptedItem instances and interacting with the underlying provider and data.
      */
-    String getProviderId();
+    public record TypedEntry<D extends ItemData>(ItemProvider<D> provider, D data) {
 
-    /**
-     * Returns the item provider associated with this adapted item.
-     * 
-     * @return the item provider
-     */
-    ItemProvider<?> getProvider();
+        @Nullable
+        ItemStack createItem() {
+            if (!this.provider.isAvailable()) {
+                return null;
+            }
+            return this.provider.createItemStack(this.data).orElse(null);
+        }
 
-    /**
-     * Returns the data associated with this adapted item.
-     * 
-     * @return the item data
-     */
-    ItemData getData();
+        boolean matches(ItemStack itemStack) {
+            if (itemStack.getType().isAir() || !this.provider.isAvailable()) {
+                return false;
+            }
+            return this.provider.matches(itemStack, this.data);
+        }
 
-    /**
-     * Returns the amount of items in this adapted item.
-     * 
-     * @return the item amount
-     */
-    int getAmount();
-
-    /**
-     * Checks whether the given ItemStack is a child of this adapted item.
-     * 
-     * @param itemStack the ItemStack to check
-     * @return true if the ItemStack is a child, false otherwise
-     */
-    boolean isChildren(ItemStack itemStack);
-
-    /**
-     * Checks whether this adapted item is valid.
-     * 
-     * @return true if the adapted item is valid, false otherwise
-     */
-    boolean isValid();
+        boolean isValid() {
+            return this.provider.isAvailable() && this.provider.isValid(this.data);
+        }
+    }
 }

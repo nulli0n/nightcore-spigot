@@ -11,10 +11,10 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NonNull;
 
-import su.nightexpress.engine.EngineCodecRegistrar;
-import su.nightexpress.engine.locale.LocaleCodecRegistrar;
-import su.nightexpress.engine.locale.LocaleIOService;
-import su.nightexpress.engine.locale.LocaleRegistry;
+import su.nightexpress.engine0.EngineCodecRegistrar;
+import su.nightexpress.engine0.locale.LocaleCodecRegistrar;
+import su.nightexpress.engine0.locale.LocaleIOService;
+import su.nightexpress.engine0.locale.LocaleRegistry;
 import su.nightexpress.nightcore.bridge.chat.UniversalChatEventHandler;
 import su.nightexpress.nightcore.bridge.paper.PaperBridge;
 import su.nightexpress.nightcore.bridge.spigot.SpigotBridge;
