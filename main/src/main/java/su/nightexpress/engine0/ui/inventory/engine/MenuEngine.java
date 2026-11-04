@@ -59,6 +59,9 @@ public class MenuEngine {
             return ActionResult.fail(); // Player is not online, cannot open menu.
         }
 
+        // Force close current menu to ensure a clean state before opening a new one.
+        player.closeInventory();
+
         InventoryViewer<T> viewer = this.sessionManager.createSession(player, menu, context);
 
         // Save session before rendering menu to ensure that any interactions during rendering are properly tracked.
@@ -73,10 +76,6 @@ public class MenuEngine {
         }
 
         player.openInventory(viewer.getView());
-
-        // Re-save session after the inventory has been opened to avoid session erasure due to internal InventoryCloseEvent
-        // fired by the server when opening an inventory with an existing open inventory.
-        this.sessionManager.addSession(player, viewer);
 
         return ActionResult.ok();
     }
