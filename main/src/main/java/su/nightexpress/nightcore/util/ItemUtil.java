@@ -230,6 +230,10 @@ public class ItemUtil {
         Software.get().hideComponents(itemStack);
     }
 
+    public static void hideComponents(ItemStack itemStack) {
+        Software.get().hideComponents(itemStack);
+    }
+
     public static void setCustomModelData(ItemStack itemStack, float data) {
         ItemUtil.editMeta(itemStack, meta -> setCustomModelData(meta, data));
     }
