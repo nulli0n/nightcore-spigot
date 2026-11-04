@@ -30,6 +30,10 @@ public class MenuSessionManager {
         this.viewers.remove(player.getUniqueId());
     }
 
+    public void addSession(Player player, InventoryViewer<?> viewer) {
+        this.viewers.put(player.getUniqueId(), viewer);
+    }
+
     public Collection<InventoryViewer<?>> getSessions() {
         return Set.copyOf(this.viewers.values());
     }
@@ -50,6 +54,16 @@ public class MenuSessionManager {
         return (InventoryViewer<T>) viewer;
     }
 
+    /**
+     * Creates a new inventory session for the specified player and menu context.
+     * If a session already exists for the player and menu, it will reuse the existing viewer and update its context.
+     * Otherwise, a new InventoryViewer and InventoryView will be created.
+     * 
+     * @param player  the player for whom the session is being created
+     * @param menu    the menu associated with the session
+     * @param context the menu context to be used for the session
+     * @return the created or reused InventoryViewer for the player and menu
+     */
     public <T extends MenuContext> InventoryViewer<T> createSession(Player player, Menu<T> menu, T context) {
         ViewerContext<T> viewContext;
 
@@ -71,8 +85,6 @@ public class MenuSessionManager {
         if (currentViewer == null) {
             currentViewer = new InventoryViewer<>(viewContext, currentView);
         }
-
-        this.viewers.put(player.getUniqueId(), currentViewer);
 
         return currentViewer;
     }

@@ -22,18 +22,19 @@ public class InventoryMenuBootstrapContext extends NamedBootstrapContext {
     private static final Identifier ID   = new Identifier("system.ui.inventory");
     private static final String     NAME = "Inventory Menu System";
 
-    public final MenuEngine menuEngine;
+    public final MenuRegistry menuRegistry;
+    public final MenuEngine   menuEngine;
 
     public InventoryMenuBootstrapContext(NightCorePlugin plugin) {
         super(ID, NAME);
 
         ConfigCodecs.register(SlotPattern.class, SlotPatternCodec.INSTANCE);
 
-        MenuRegistry menuRegistry = new StandardMenuRegistry();
+        this.menuRegistry = new StandardMenuRegistry();
         MenuSessionManager sessionManager = new MenuSessionManager();
         MenuRenderer renderer = new MenuRenderer();
 
-        this.menuEngine = new MenuEngine(plugin, menuRegistry, sessionManager, renderer);
+        this.menuEngine = new MenuEngine(plugin, this.menuRegistry, sessionManager, renderer);
 
         this.addComponent(new MenuRefreshController(plugin, sessionManager, renderer));
         this.addComponent(new MenuClickController(plugin, menuEngine, sessionManager));

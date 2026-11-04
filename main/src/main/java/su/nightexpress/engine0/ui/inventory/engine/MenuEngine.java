@@ -61,6 +61,10 @@ public class MenuEngine {
 
         InventoryViewer<T> viewer = this.sessionManager.createSession(player, menu, context);
 
+        // Save session before rendering menu to ensure that any interactions during rendering are properly tracked.
+        this.sessionManager.addSession(player, viewer);
+
+        // Render the menu for the viewer.
         this.renderer.render(viewer);
 
         if (viewer.getContext().isCloseRequested()) {
@@ -69,6 +73,11 @@ public class MenuEngine {
         }
 
         player.openInventory(viewer.getView());
+
+        // Re-save session after the inventory has been opened to avoid session erasure due to internal InventoryCloseEvent
+        // fired by the server when opening an inventory with an existing open inventory.
+        this.sessionManager.addSession(player, viewer);
+
         return ActionResult.ok();
     }
 
@@ -86,7 +95,7 @@ public class MenuEngine {
         this.handleDrag(player, event, viewer);
     }
 
-    public void handleClose(Player player, InventoryCloseEvent event, Runnable callback) {
+    public void handleClose(Player player, InventoryCloseEvent event) {
         InventoryViewer<?> viewer = this.sessionManager.getSession(player);
         if (viewer == null) return;
 
