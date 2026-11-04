@@ -41,7 +41,9 @@ public class MenuRenderer {
 
             DisplayModifier<? super T> modifier = menuItem.getDisplayModifier();
             if (modifier != null) {
-                modifier.modify(context, new ItemRenderContext(itemStack));
+                ItemRenderContext renderContext = new ItemRenderContext(itemStack);
+                modifier.modify(context, renderContext);
+                itemStack = renderContext.complete();
             }
 
             for (int slot : menuItem.getSlots()) {
