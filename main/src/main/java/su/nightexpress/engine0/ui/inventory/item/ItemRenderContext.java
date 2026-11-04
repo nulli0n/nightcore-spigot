@@ -30,10 +30,12 @@ public final class ItemRenderContext {
     private boolean                loreLoaded;
     private boolean                loreDirty;
 
-    private final List<PlaceholderContext> textReplacers;
+    private final List<Consumer<ItemStack>> itemModifiers;
+    private final List<PlaceholderContext>  textReplacers;
 
     public ItemRenderContext(ItemStack itemStack) {
         this.itemStack = itemStack;
+        this.itemModifiers = new ArrayList<>();
         this.textReplacers = new ArrayList<>();
     }
 
@@ -84,7 +86,7 @@ public final class ItemRenderContext {
     }
 
     public void modifyItem(Consumer<ItemStack> modifier) {
-        modifier.accept(this.itemStack);
+        this.itemModifiers.add(modifier);
     }
 
     public void addReplacer(PlaceholderApplier applier) {
@@ -101,12 +103,16 @@ public final class ItemRenderContext {
         }
 
         if (this.displayNameDirty) {
-            ItemUtil.setItemName(itemStack, displayName);
+            ItemUtil.setItemName(this.itemStack, this.displayName);
         }
 
         if (this.loreDirty) {
-            ItemUtil.setLore(itemStack, this.lore);
+            ItemUtil.setLore(this.itemStack, this.lore);
 
+        }
+
+        for (Consumer<ItemStack> modifier : this.itemModifiers) {
+            modifier.accept(this.itemStack);
         }
 
         return this.itemStack;
