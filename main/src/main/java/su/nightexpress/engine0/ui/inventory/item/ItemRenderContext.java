@@ -2,12 +2,15 @@ package su.nightexpress.engine0.ui.inventory.item;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import su.nightexpress.engine0.locale.LocaleKey;
+import su.nightexpress.engine0.locale.type.LocalizedMenuItem;
 import su.nightexpress.engine0.placeholder.PlaceholderApplier;
 import su.nightexpress.nightcore.util.ItemUtil;
 import su.nightexpress.nightcore.util.StringUtil;
@@ -69,6 +72,19 @@ public final class ItemRenderContext {
             this.loreLoaded = true;
         }
         return this.lore;
+    }
+
+    public void setLocale(LocaleKey<LocalizedMenuItem> menuItem) {
+        this.setLocale(menuItem.get());
+    }
+
+    public void setLocale(LocalizedMenuItem menuItem) {
+        this.setDisplayName(menuItem.name());
+        this.setLore(menuItem.lore());
+    }
+
+    public void modifyItem(Consumer<ItemStack> modifier) {
+        modifier.accept(this.itemStack);
     }
 
     public void addReplacer(PlaceholderApplier applier) {
