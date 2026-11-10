@@ -35,7 +35,7 @@ public record LocalizedMenuItem(String name, List<String> lore) {
         public Builder(String name) {
             this.name = name;
             this.lore = new ArrayList<>();
-            this.accentColor = TagWrappers.COLOR.with("#FFFF55");
+            this.accentColor = TagWrappers.COLOR.with("#F5CF27");
             this.loreColor = TagWrappers.GRAY;
 
             this.name(name); // Apply formatting to the name using the accent color
