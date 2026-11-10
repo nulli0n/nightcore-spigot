@@ -3,6 +3,8 @@ package su.nightexpress.nightcore.ui.dialog.build;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine0.locale.LocaleKey;
+import su.nightexpress.engine0.locale.type.LocalizedDialogBody;
 import su.nightexpress.nightcore.bridge.dialog.wrap.body.WrappedItemDialogBody;
 import su.nightexpress.nightcore.bridge.dialog.wrap.body.WrappedPlainMessageDialogBody;
 import su.nightexpress.nightcore.locale.entry.DialogElementLocale;
@@ -47,6 +49,14 @@ public final class DialogBodies {
 
     public static WrappedPlainMessageDialogBody.Builder plain(DialogElementLocale locale) {
         return plain().contents(locale.contents());
+    }
+
+    public static WrappedPlainMessageDialogBody.Builder plain(LocaleKey<LocalizedDialogBody> locale) {
+        return plain().contents(locale.get().content());
+    }
+
+    public static WrappedPlainMessageDialogBody.Builder plain(LocalizedDialogBody locale) {
+        return plain().contents(locale.content());
     }
 
     @Deprecated

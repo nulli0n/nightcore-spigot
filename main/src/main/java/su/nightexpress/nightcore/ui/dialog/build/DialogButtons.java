@@ -1,9 +1,10 @@
 package su.nightexpress.nightcore.ui.dialog.build;
 
-import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
+import su.nightexpress.engine0.locale.LocaleKey;
+import su.nightexpress.engine0.locale.type.LocalizedButton;
 import su.nightexpress.nightcore.bridge.dialog.wrap.button.WrappedActionButton;
 import su.nightexpress.nightcore.core.config.CoreLang;
 import su.nightexpress.nightcore.locale.entry.ButtonLocale;
@@ -40,6 +41,14 @@ public final class DialogButtons {
 
     public static WrappedActionButton.Builder action(ButtonLocale locale) {
         return action(locale.value().label(), locale.value().tooltip());
+    }
+
+    public static WrappedActionButton.Builder action(LocaleKey<LocalizedButton> locale) {
+        return action(locale.get());
+    }
+
+    public static WrappedActionButton.Builder action(LocalizedButton locale) {
+        return action(locale.label(), locale.tooltip());
     }
 
     public static WrappedActionButton.Builder action(String label) {
