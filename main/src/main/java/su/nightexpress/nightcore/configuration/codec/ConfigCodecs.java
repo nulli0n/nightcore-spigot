@@ -33,6 +33,8 @@ import su.nightexpress.engine0.bukkit.itemstack.composite.CompositeItem;
 import su.nightexpress.engine0.bukkit.itemstack.composite.CompositeItemCodec;
 import su.nightexpress.engine0.bukkit.itemstack.meta.TinyItemMeta;
 import su.nightexpress.engine0.bukkit.itemstack.meta.TinyItemMetaCodec;
+import su.nightexpress.nightcore.bridge.BukkitKeys;
+import su.nightexpress.nightcore.bridge.key.AdaptedKey;
 import su.nightexpress.nightcore.bridge.reflect.TypeReference;
 import su.nightexpress.nightcore.bridge.wrap.NightSound;
 import su.nightexpress.nightcore.config.FileConfig;
@@ -145,6 +147,13 @@ public class ConfigCodecs {
     public static final ConfigType<Particle>         PARTICLE        = forNamespaced(BukkitThing::getParticle);
     public static final ConfigType<Sound>            SOUND           = forNamespaced(BukkitThing::getSound);
     public static final ConfigType<Attribute>        ATTRIBUTE       = forNamespaced(BukkitThing::getAttribute);
+
+    public static final ConfigCodec<AdaptedKey> ADAPTED_KEY = ConfigCodec.of((config, path) -> {
+        String str = config.getString(path);
+        if (str == null) return null;
+
+        return BukkitKeys.parse(str).orElse(null);
+    }, (config, path, value) -> config.set(path, value == null ? null : value.asString()));
 
     /**
      * Creates a {@link ConfigType} for any {@link Enum}.
