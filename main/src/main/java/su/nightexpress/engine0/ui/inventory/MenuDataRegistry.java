@@ -7,6 +7,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine0.ui.inventory.action.ActionKeys;
+import su.nightexpress.engine0.ui.inventory.action.ItemAction;
 import su.nightexpress.engine0.ui.inventory.action.ItemActions;
 import su.nightexpress.engine0.ui.inventory.action.codec.CommandsActionCodec;
 import su.nightexpress.engine0.ui.inventory.action.codec.NamedActionCodec;
@@ -54,11 +55,11 @@ public class MenuDataRegistry<T extends MenuContext> {
     }
 
     public void registerAction(NamedAction<? super T> action) {
-        this.registerAction(action.name(), action);
+        this.actions.put(action.name(), action);
     }
 
-    public void registerAction(String id, NamedAction<? super T> action) {
-        this.actions.put(id, action);
+    public void registerAction(String id, ItemAction<? super T> action) {
+        this.registerAction(new NamedAction<>(id, action));
     }
 
     public @Nullable NamedAction<? super T> getAction(String id) {

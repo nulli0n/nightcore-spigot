@@ -10,7 +10,6 @@ import org.slf4j.LoggerFactory;
 
 import su.nightexpress.engine0.action.ActionResult;
 import su.nightexpress.engine0.ui.inventory.Menu;
-import su.nightexpress.engine0.ui.inventory.action.ActionContext;
 import su.nightexpress.engine0.ui.inventory.context.MenuContext;
 import su.nightexpress.engine0.ui.inventory.item.MenuItem;
 import su.nightexpress.engine0.ui.inventory.registry.MenuKey;
@@ -59,13 +58,8 @@ public class MenuEngine {
             return ActionResult.fail(); // Player is not online, cannot open menu.
         }
 
-        // Force close current menu to ensure a clean state before opening a new one.
-        player.closeInventory();
-
-        InventoryViewer<T> viewer = this.sessionManager.createSession(player, menu, context);
-
-        // Save session before rendering menu to ensure that any interactions during rendering are properly tracked.
-        this.sessionManager.addSession(player, viewer);
+        InventoryViewer<?> currentSession = this.sessionManager.getSession(player);
+        InventoryViewer<T> viewer = this.sessionManager.getOrCreateSession(player, menu, context);
 
         // Render the menu for the viewer.
         this.renderer.render(viewer);
@@ -75,7 +69,19 @@ public class MenuEngine {
             return ActionResult.fail();
         }
 
+        // Lock current session if it is the same to prevent it from being purged
+        // by InventoryCloseEvent fired by Player#openInventory() call.
+        if (currentSession == viewer) {
+            this.sessionManager.lockSession(player);
+        }
+
         player.openInventory(viewer.getView());
+
+        // Unlock the session after opening the inventory to allow it to be properly managed by InventoryCloseEvent.
+        this.sessionManager.unlockSession(player);
+
+        // Save session before rendering menu to ensure that any interactions during rendering are properly tracked.
+        this.sessionManager.addSession(player, viewer);
 
         return ActionResult.ok();
     }
@@ -116,25 +122,33 @@ public class MenuEngine {
         this.plugin.runTask(player, () -> {
             menu.onClick(viewContext, event);
 
+            if (viewContext.isCloseRequested()) {
+                player.closeInventory();
+                return;
+            }
+
             int slot = event.getRawSlot();
 
             MenuItem<T> clickedItem = viewContext.getResolvedItem(slot);
             if (clickedItem != null && clickedItem.hasAction()) {
-                ActionContext<T> context = new ActionContext<>(player, menu, menuContext, event);
-
                 // Ensure that player still has access to the button.
-                if (!clickedItem.isVisibleFor(viewer, context)) {
+                if (!clickedItem.isVisibleFor(viewer, viewContext)) {
                     this.renderer.render(viewer);
                     return;
                 }
 
-                clickedItem.performAction(viewer, context);
+                clickedItem.performAction(viewer, viewContext, event);
 
-                if (context.isRefreshRequired()) {
+                if (viewContext.isCloseRequested()) {
+                    player.closeInventory();
+                    return;
+                }
+
+                if (viewContext.isRefreshRequired()) {
                     // Reopen the menu if a refresh is required.
                     // This will create new InventoryView with new title.
                     this.openMenu(player, menu, menuContext);
-                    context.setRefreshRequired(false);
+                    viewContext.setRefreshRequired(false);
                 }
             }
         });

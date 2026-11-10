@@ -2,11 +2,11 @@ package su.nightexpress.engine0.ui.inventory.item;
 
 import java.util.Arrays;
 
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine0.bukkit.itemstack.ItemStackTemplate;
-import su.nightexpress.engine0.ui.inventory.action.ActionContext;
 import su.nightexpress.engine0.ui.inventory.action.ItemAction;
 import su.nightexpress.engine0.ui.inventory.condition.ItemCondition;
 import su.nightexpress.engine0.ui.inventory.context.MenuContext;
@@ -49,9 +49,9 @@ public final class MenuItem<T extends MenuContext> {
         return new CustomItemBuilder<>(icon);
     }
 
-    public void performAction(InventoryViewer<T> viewer, ActionContext<T> context) {
+    public void performAction(InventoryViewer<T> viewer, ViewerContext<T> context, InventoryClickEvent event) {
         if (this.action != null) {
-            this.action.execute(viewer, context);
+            this.action.execute(viewer, context, event);
         }
     }
 

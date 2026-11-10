@@ -9,6 +9,7 @@ import su.nightexpress.engine0.ui.inventory.context.MenuContext;
 import su.nightexpress.engine0.ui.inventory.viewer.ViewerContext;
 
 @NullMarked
+@Deprecated
 public class ActionContext<T extends MenuContext> extends ViewerContext<T> {
 
     private final InventoryClickEvent event;

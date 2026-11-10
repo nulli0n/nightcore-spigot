@@ -2,6 +2,7 @@ package su.nightexpress.engine0.ui.inventory.engine;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -21,17 +22,33 @@ import su.nightexpress.nightcore.util.bridge.Software;
 public class MenuSessionManager {
 
     private final Map<UUID, InventoryViewer<?>> viewers;
+    private final Set<UUID>                     lockedSessions;
 
     public MenuSessionManager() {
         this.viewers = new HashMap<>();
+        this.lockedSessions = new HashSet<>();
     }
 
     public void removeSession(Player player) {
         this.viewers.remove(player.getUniqueId());
+        this.unlockSession(player);
     }
 
     public void addSession(Player player, InventoryViewer<?> viewer) {
         this.viewers.put(player.getUniqueId(), viewer);
+        this.unlockSession(player);
+    }
+
+    public boolean isSessionLocked(Player player) {
+        return this.lockedSessions.contains(player.getUniqueId());
+    }
+
+    public void lockSession(Player player) {
+        this.lockedSessions.add(player.getUniqueId());
+    }
+
+    public void unlockSession(Player player) {
+        this.lockedSessions.remove(player.getUniqueId());
     }
 
     public Collection<InventoryViewer<?>> getSessions() {
@@ -64,7 +81,7 @@ public class MenuSessionManager {
      * @param context the menu context to be used for the session
      * @return the created or reused InventoryViewer for the player and menu
      */
-    public <T extends MenuContext> InventoryViewer<T> createSession(Player player, Menu<T> menu, T context) {
+    public <T extends MenuContext> InventoryViewer<T> getOrCreateSession(Player player, Menu<T> menu, T context) {
         ViewerContext<T> viewContext;
 
         InventoryViewer<T> currentViewer = this.getSession(player, menu);

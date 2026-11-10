@@ -9,7 +9,7 @@ import su.nightexpress.engine0.ui.inventory.context.MenuContext;
 public final class ItemActions {
 
     public static final NamedAction<MenuContext> NEXT_PAGE = new NamedAction<>("next_page",
-        (viewer, context) -> {
+        (viewer, context, event) -> {
             if (!context.canNavigateForward()) return;
 
             context.setCurrentPage(context.getCurrentPage() + 1);
@@ -17,7 +17,7 @@ public final class ItemActions {
         });
 
     public static final NamedAction<MenuContext> PREVIOUS_PAGE = new NamedAction<>("previous_page",
-        (viewer, context) -> {
+        (viewer, context, event) -> {
             if (!context.canNavigateBackward()) return;
 
             context.setCurrentPage(context.getCurrentPage() - 1);
@@ -25,7 +25,7 @@ public final class ItemActions {
         });
 
     public static final NamedAction<MenuContext> CLOSE = new NamedAction<>("close_menu",
-        (viewer, context) -> {
+        (viewer, context, event) -> {
             context.getPlayer().closeInventory();
         });
 

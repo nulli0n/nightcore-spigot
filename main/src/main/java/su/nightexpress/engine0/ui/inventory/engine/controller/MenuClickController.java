@@ -70,6 +70,8 @@ public class MenuClickController extends BaseEventController {
         InventoryViewer<?> viewer = this.sessionManager.getSession(player);
         if (viewer == null) return;
 
+        if (this.sessionManager.isSessionLocked(player)) return;
+
         this.engine.handleClose(player, event, viewer);
     }
 }
