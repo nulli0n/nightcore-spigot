@@ -1,8 +1,11 @@
 package su.nightexpress.nightcore.integration.currency.type;
 
+import java.util.UUID;
+import java.util.function.UnaryOperator;
+
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.NonNull;
+
 import su.nightexpress.nightcore.bridge.currency.Currency;
 import su.nightexpress.nightcore.core.CoreConfig;
 import su.nightexpress.nightcore.integration.currency.impl.DummyCurrency;
@@ -11,9 +14,6 @@ import su.nightexpress.nightcore.util.NumberUtil;
 import su.nightexpress.nightcore.util.Placeholders;
 import su.nightexpress.nightcore.util.Players;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
-
-import java.util.UUID;
-import java.util.function.UnaryOperator;
 
 public abstract class AbstractCurrency implements Currency {
 

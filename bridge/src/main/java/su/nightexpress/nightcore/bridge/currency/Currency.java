@@ -1,109 +1,105 @@
 package su.nightexpress.nightcore.bridge.currency;
 
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.jspecify.annotations.NonNull;
-
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
 
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
 public interface Currency {
 
     boolean isDummy();
 
-    @NonNull
     UnaryOperator<String> replacePlaceholders();
 
     double floorIfNeeded(double amount);
 
-    @NonNull
     String formatValue(double amount);
 
-    @NonNull
     String format(double amount);
 
-    @NonNull
-    String applyFormat(@NonNull String format, double amount);
-
+    String applyFormat(String format, double amount);
 
     @Deprecated(forRemoval = true)
-    default double getBalance(@NonNull Player player) {
+    default double getBalance(Player player) {
         return this.queryBalance(player);
     }
 
     @Deprecated(forRemoval = true)
-    default double getBalance(@NonNull UUID playerId) {
+    default double getBalance(UUID playerId) {
         return this.queryBalance(playerId);
     }
 
     @Deprecated(forRemoval = true)
-    default void give(@NonNull Player player, double amount) {
+    default void give(Player player, double amount) {
         this.give(player.getUniqueId(), amount);
     }
 
     @Deprecated(forRemoval = true)
-    default void give(@NonNull UUID playerId, double amount) {
+    default void give(UUID playerId, double amount) {
         this.depositAsync(playerId, amount);
     }
 
     @Deprecated(forRemoval = true)
-    default void take(@NonNull Player player, double amount) {
+    default void take(Player player, double amount) {
         this.take(player.getUniqueId(), amount);
     }
 
     @Deprecated(forRemoval = true)
-    default void take(@NonNull UUID playerId, double amount) {
+    default void take(UUID playerId, double amount) {
         this.withdrawAsync(playerId, amount);
     }
 
 
-    default boolean canAfford(@NonNull Player player, double amount) {
+    default boolean canAfford(Player player, double amount) {
         return this.queryBalance(player) >= amount;
     }
 
-    default boolean canAfford(@NonNull UUID playerId, double amount) {
+    default boolean canAfford(UUID playerId, double amount) {
         return this.queryBalance(playerId) >= amount;
     }
 
-    default @NonNull CompletableFuture<Boolean> canAffordAsync(@NonNull Player player, double amount) {
+    default CompletableFuture<Boolean> canAffordAsync(Player player, double amount) {
         return this.queryBalanceAsync(player).thenApply(balance -> balance >= amount);
     }
 
-    default @NonNull CompletableFuture<Boolean> canAffordAsync(@NonNull UUID playerId, double amount) {
+    default CompletableFuture<Boolean> canAffordAsync(UUID playerId, double amount) {
         return this.queryBalanceAsync(playerId).thenApply(balance -> balance >= amount);
     }
 
 
-    double queryBalance(@NonNull Player player);
+    double queryBalance(Player player);
 
-    double queryBalance(@NonNull UUID playerId);
+    double queryBalance(UUID playerId);
 
-    @NonNull
-    CompletableFuture<Double> queryBalanceAsync(@NonNull Player player);
 
-    @NonNull
-    CompletableFuture<Double> queryBalanceAsync(@NonNull UUID playerId);
+    CompletableFuture<Double> queryBalanceAsync(Player player);
 
-    void deposit(@NonNull Player player, double amount);
 
-    void deposit(@NonNull UUID playerId, double amount);
+    CompletableFuture<Double> queryBalanceAsync(UUID playerId);
 
-    @NonNull
-    CompletableFuture<Boolean> depositAsync(@NonNull Player player, double amount);
+    void deposit(Player player, double amount);
 
-    @NonNull
-    CompletableFuture<Boolean> depositAsync(@NonNull UUID playerId, double amount);
+    void deposit(UUID playerId, double amount);
 
-    void withdraw(@NonNull Player player, double amount);
 
-    void withdraw(@NonNull UUID playerId, double amount);
+    CompletableFuture<Boolean> depositAsync(Player player, double amount);
 
-    @NonNull
-    CompletableFuture<Boolean> withdrawAsync(@NonNull Player player, double amount);
 
-    @NonNull
-    CompletableFuture<Boolean> withdrawAsync(@NonNull UUID playerId, double amount);
+    CompletableFuture<Boolean> depositAsync(UUID playerId, double amount);
+
+    void withdraw(Player player, double amount);
+
+    void withdraw(UUID playerId, double amount);
+
+
+    CompletableFuture<Boolean> withdrawAsync(Player player, double amount);
+
+
+    CompletableFuture<Boolean> withdrawAsync(UUID playerId, double amount);
 
 
     boolean canHandleDecimals();
@@ -111,18 +107,17 @@ public interface Currency {
     boolean canHandleOffline();
 
 
-    @NonNull
     String getOriginalId();
 
-    @NonNull
+
     String getInternalId();
 
-    @NonNull
+
     String getName();
 
-    @NonNull
+
     String getFormat();
 
-    @NonNull
+
     ItemStack getIcon(); // TODO NightItem
 }
