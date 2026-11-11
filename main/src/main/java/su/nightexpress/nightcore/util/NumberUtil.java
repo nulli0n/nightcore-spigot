@@ -1,17 +1,19 @@
 package su.nightexpress.nightcore.util;
 
-import org.jspecify.annotations.NonNull;
-import su.nightexpress.nightcore.core.CoreConfig;
-import su.nightexpress.nightcore.util.number.CompactNumber;
-import su.nightexpress.nightcore.util.number.NumberShortcut;
-import su.nightexpress.nightcore.util.wrapper.UniFormatter;
-
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.TreeMap;
 
+import org.jspecify.annotations.NullMarked;
+
+import su.nightexpress.nightcore.core.CoreConfig;
+import su.nightexpress.nightcore.util.number.CompactNumber;
+import su.nightexpress.nightcore.util.number.NumberShortcut;
+import su.nightexpress.nightcore.util.wrapper.UniFormatter;
+
+@NullMarked
 public class NumberUtil {
 
     private final static TreeMap<Integer, String> ROMAN_MAP = new TreeMap<>();
@@ -40,12 +42,10 @@ public class NumberUtil {
         ROMAN_MAP.put(1, "I");
     }
 
-    @NonNull
     public static UniFormatter getNumberFormat() {
         return CoreConfig.NUMBER_FORMAT.get();
     }
 
-    @NonNull
     public static List<NumberShortcut> getNumberShortcuts() {
         return CoreConfig.NUMBER_SHORTCUT_LIST.get().values().stream().sorted(Comparator.comparing(
             NumberShortcut::getMagnitude)).toList();
@@ -59,23 +59,19 @@ public class NumberUtil {
         return new BigDecimal(value).setScale(scale, getNumberFormat().getRounding()).doubleValue();
     }
 
-    @NonNull
     public static String format(double value) {
         return getNumberFormat().format(value);
     }
 
-    @NonNull
     @Deprecated
     public static String compact(double value) {
         return formatCompact(value);
     }
 
-    @NonNull
     public static String formatCompact(double value) {
         return asCompact(value).format();
     }
 
-    @NonNull
     public static CompactNumber asCompact(double value) {
         boolean negative = value < 0;
         value = Math.abs(value);
@@ -96,34 +92,31 @@ public class NumberUtil {
         return new CompactNumber(result, shortcut);
     }
 
-    public static double getDoubleCompact(@NonNull String input) {
+    public static double getDoubleCompact(String input) {
         return parseCompact(input).orElse(0D);
     }
 
-    public static double getDoubleCompactAbs(@NonNull String input) {
+    public static double getDoubleCompactAbs(String input) {
         return Math.abs(getDoubleCompact(input));
     }
 
-    @NonNull
-    public static Optional<Double> parseDecimalCompact(@NonNull String input) {
+    public static Optional<Double> parseDecimalCompact(String input) {
         return parseCompact(input);
     }
 
-    public static double getIntCompact(@NonNull String input) {
+    public static double getIntCompact(String input) {
         return parseIntCompact(input).orElse(0);
     }
 
-    public static double getIntCompactAbs(@NonNull String input) {
+    public static double getIntCompactAbs(String input) {
         return Math.abs(getIntCompact(input));
     }
 
-    @NonNull
-    public static Optional<Integer> parseIntCompact(@NonNull String input) {
+    public static Optional<Integer> parseIntCompact(String input) {
         return parseCompact(input).map(Double::intValue);
     }
 
-    @NonNull
-    public static Optional<Double> parseCompact(@NonNull String input) {
+    public static Optional<Double> parseCompact(String input) {
         input = input.toLowerCase();
         double multiplier = 1D;
 
@@ -147,7 +140,6 @@ public class NumberUtil {
         return Optional.of(value);
     }
 
-    @NonNull
     public static String toRoman(int number) {
         if (number <= 0) return String.valueOf(number);
 
@@ -184,90 +176,87 @@ public class NumberUtil {
     }
 
     @Deprecated
-    public static double getDouble(@NonNull String input) {
+    public static double getDouble(String input) {
         return getDoubleAbs(input);
     }
 
     @Deprecated
-    public static double getDouble(@NonNull String input, double defaultValue) {
+    public static double getDouble(String input, double defaultValue) {
         return getDoubleAbs(input, defaultValue);
     }
 
     @Deprecated
-    public static double getDoubleAbs(@NonNull String input) {
+    public static double getDoubleAbs(String input) {
         return getDoubleAbs(input, 0D);
     }
 
     @Deprecated
-    public static double getDoubleAbs(@NonNull String input, double defaultValue) {
+    public static double getDoubleAbs(String input, double defaultValue) {
         return Math.abs(getAnyDouble(input, defaultValue));
     }
 
     @Deprecated
-    public static double getAnyDouble(@NonNull String input, double defaultValue) {
+    public static double getAnyDouble(String input, double defaultValue) {
         return parseDouble(input).orElse(defaultValue);
     }
 
     @Deprecated
-    public static float getFloatAbs(@NonNull String input) {
+    public static float getFloatAbs(String input) {
         return getFloatAbs(input, 0f);
     }
 
     @Deprecated
-    public static float getFloatAbs(@NonNull String input, float defaultValue) {
+    public static float getFloatAbs(String input, float defaultValue) {
         return Math.abs(getFloat(input, defaultValue));
     }
 
     @Deprecated
-    public static float getFloat(@NonNull String input, float defaultValue) {
+    public static float getFloat(String input, float defaultValue) {
         return parseFloat(input).orElse(defaultValue);
     }
 
     @Deprecated
-    public static int getInteger(@NonNull String input) {
+    public static int getInteger(String input) {
         return getIntegerAbs(input);
     }
 
     @Deprecated
-    public static int getInteger(@NonNull String input, int defaultValue) {
+    public static int getInteger(String input, int defaultValue) {
         return getIntegerAbs(input, defaultValue);
     }
 
     @Deprecated
-    public static int getIntegerAbs(@NonNull String input) {
+    public static int getIntegerAbs(String input) {
         return getIntegerAbs(input, 0);
     }
 
     @Deprecated
-    public static int getIntegerAbs(@NonNull String input, int defaultValue) {
+    public static int getIntegerAbs(String input, int defaultValue) {
         return Math.abs(getAnyInteger(input, defaultValue));
     }
 
     @Deprecated
-    public static int getAnyInteger(@NonNull String input, int defaultValue) {
+    public static int getAnyInteger(String input, int defaultValue) {
         return parseInteger(input).orElse(defaultValue);
     }
 
-    @NonNull
     @Deprecated
-    public static Optional<Integer> parseInteger(@NonNull String input) {
+    public static Optional<Integer> parseInteger(String input) {
         return Numbers.parseInteger(input);
     }
 
-    @NonNull
     @Deprecated
-    public static Optional<Double> parseDouble(@NonNull String input) {
+    public static Optional<Double> parseDouble(String input) {
         return Numbers.parseDouble(input);
     }
 
-    @NonNull
     @Deprecated
-    public static Optional<Float> parseFloat(@NonNull String input) {
+    public static Optional<Float> parseFloat(String input) {
         return Numbers.parseFloat(input);
     }
 
     @Deprecated
-    public static int[] getIntArray(@NonNull String string) {
+    public static int[] getIntArray(String string) {
         return ArrayUtil.parseIntArray(string);
     }
 }
