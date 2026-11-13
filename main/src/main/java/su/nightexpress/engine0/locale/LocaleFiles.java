@@ -12,6 +12,7 @@ public final class LocaleFiles {
     public static final String ENUMS      = "enums.yml";
     public static final String REGISTRIES = "registries.yml";
     public static final String LABELS     = "labels.yml";
+    public static final String UI         = "ui.yml";
 
     private LocaleFiles() {
     }
