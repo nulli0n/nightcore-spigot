@@ -41,6 +41,25 @@ public class MenuEngine {
         this.renderer = renderer;
     }
 
+    public <T extends MenuContext> void closeForAll(MenuKey<T> key) {
+        Menu<T> menu = this.registry.get(key);
+        if (menu != null) {
+            this.closeForAll(menu);
+        }
+    }
+
+    public <T extends MenuContext> void closeForAll(Menu<T> menu) {
+        this.sessionManager.getSessions().stream()
+            .filter(viewer -> viewer.getContext().getMenu() == menu)
+            .forEach(viewer -> {
+                Player player = viewer.getPlayer();
+                if (player.isOnline()) {
+                    player.closeInventory();
+                }
+                this.sessionManager.removeSession(player);
+            });
+    }
+
     public <T extends MenuContext> ActionResult openMenu(Player player, MenuKey<T> key, T context) {
         Menu<T> menu = this.registry.get(key);
         if (menu == null) {
@@ -79,8 +98,6 @@ public class MenuEngine {
 
         // Unlock the session after opening the inventory to allow it to be properly managed by InventoryCloseEvent.
         this.sessionManager.unlockSession(player);
-
-        // Save session before rendering menu to ensure that any interactions during rendering are properly tracked.
         this.sessionManager.addSession(player, viewer);
 
         return ActionResult.ok();

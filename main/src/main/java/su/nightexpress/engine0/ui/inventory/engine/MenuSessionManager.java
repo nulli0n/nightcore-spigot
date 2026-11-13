@@ -90,6 +90,7 @@ public class MenuSessionManager {
         if (currentViewer != null) {
             viewContext = currentViewer.getContext();
             currentView = currentViewer.getView();
+            viewContext.setMenuContext(context);
         }
         else {
             viewContext = new ViewerContext<>(player, menu, context);

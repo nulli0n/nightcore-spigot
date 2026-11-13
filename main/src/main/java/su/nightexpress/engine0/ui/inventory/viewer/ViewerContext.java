@@ -17,7 +17,7 @@ public class ViewerContext<T extends MenuContext> {
 
     protected final Player  player;
     protected final Menu<T> menu;
-    protected final T       menuContext;
+    protected T             menuContext;
 
     private final Map<Integer, MenuItem<T>> currentDisplay;
 
@@ -72,6 +72,10 @@ public class ViewerContext<T extends MenuContext> {
 
     public T getMenuContext() {
         return this.menuContext;
+    }
+
+    public void setMenuContext(T menuContext) {
+        this.menuContext = menuContext;
     }
 
     public void clearDisplay() {

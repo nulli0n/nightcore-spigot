@@ -8,6 +8,7 @@ import su.nightexpress.engine0.action.ActionResult;
 import su.nightexpress.engine0.ui.inventory.Menu;
 import su.nightexpress.engine0.ui.inventory.context.MenuContext;
 import su.nightexpress.engine0.ui.inventory.registry.MenuKey;
+import su.nightexpress.engine0.ui.inventory.viewer.InventoryViewer;
 import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;
 
@@ -20,7 +21,13 @@ public interface CoreUIService {
 
     <T extends MenuContext> void unregisterMenu(MenuKey<T> key);
 
+    <T extends MenuContext> void closeForAll(MenuKey<T> key);
+
     <T extends MenuContext> ActionResult openMenu(Player player, MenuKey<T> key, T context);
+
+    <T extends MenuContext> ActionResult openMenu(Player player, Menu<T> menu, T context);
+
+    <T extends MenuContext> ActionResult refreshMenu(InventoryViewer<T> viewer);
 
     <T> ActionResult showDialog(Player player, DialogKey<T> key, T context, @Nullable Runnable callback);
 }

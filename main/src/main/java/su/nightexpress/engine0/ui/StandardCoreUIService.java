@@ -10,6 +10,8 @@ import su.nightexpress.engine0.ui.inventory.context.MenuContext;
 import su.nightexpress.engine0.ui.inventory.engine.MenuEngine;
 import su.nightexpress.engine0.ui.inventory.registry.MenuKey;
 import su.nightexpress.engine0.ui.inventory.registry.MenuRegistry;
+import su.nightexpress.engine0.ui.inventory.viewer.InventoryViewer;
+import su.nightexpress.engine0.ui.inventory.viewer.ViewerContext;
 import su.nightexpress.nightcore.core.config.EngineLang;
 import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;
@@ -40,13 +42,30 @@ public class StandardCoreUIService implements CoreUIService {
     }
 
     @Override
+    public <T extends MenuContext> void closeForAll(MenuKey<T> key) {
+        this.menuEngine.closeForAll(key);
+    }
+
+    @Override
     public <T extends MenuContext> void unregisterMenu(MenuKey<T> key) {
+        this.closeForAll(key);
         this.menus.unregister(key);
     }
 
     @Override
     public <T extends MenuContext> ActionResult openMenu(Player player, MenuKey<T> key, T context) {
         return this.menuEngine.openMenu(player, key, context);
+    }
+
+    @Override
+    public <T extends MenuContext> ActionResult openMenu(Player player, Menu<T> menu, T context) {
+        return this.menuEngine.openMenu(player, menu, context);
+    }
+
+    @Override
+    public <T extends MenuContext> ActionResult refreshMenu(InventoryViewer<T> viewer) {
+        ViewerContext<T> ctx = viewer.getContext();
+        return this.openMenu(viewer.getPlayer(), ctx.getMenu(), ctx.getMenuContext());
     }
 
     @Override
