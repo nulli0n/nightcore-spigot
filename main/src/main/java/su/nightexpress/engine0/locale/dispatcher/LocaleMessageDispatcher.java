@@ -1,21 +1,17 @@
 package su.nightexpress.engine0.locale.dispatcher;
 
 import java.util.Collection;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine0.bukkit.title.BukkitTitle;
+import su.nightexpress.engine0.dispatcher.MessageDispatchRequest;
 import su.nightexpress.engine0.dispatcher.MessageDispatcher;
 import su.nightexpress.engine0.dispatcher.Prefixed;
 import su.nightexpress.engine0.locale.type.LocalizedMessage;
-import su.nightexpress.engine0.placeholder.PlaceholderApplier;
 import su.nightexpress.nightcore.bridge.wrap.NightSound;
 import su.nightexpress.nightcore.util.Players;
 import su.nightexpress.nightcore.util.bridge.wrapper.NightComponent;
@@ -34,119 +30,121 @@ public class LocaleMessageDispatcher implements MessageDispatcher {
         this.prefix = prefix;
     }
 
-    private Set<CommandSender> allPlayersWithConsole() {
-        Set<CommandSender> playersWithConsole = new HashSet<>(Bukkit.getOnlinePlayers());
-        playersWithConsole.add(Bukkit.getConsoleSender());
-        return playersWithConsole;
+    /*private Set<CommandSender> allPlayersWithConsole() {
+       Set<CommandSender> playersWithConsole = new HashSet<>(Bukkit.getOnlinePlayers());
+       playersWithConsole.add(Bukkit.getConsoleSender());
+       return playersWithConsole;
     }
-
+    
     @Override
     public void broadcast(LocalizedMessage message) {
-        this.send(message, allPlayersWithConsole());
+       this.send(message, allPlayersWithConsole());
     }
-
+    
     @Override
     public void broadcast(LocalizedMessage message, PlaceholderApplier applier) {
-        this.send(message, allPlayersWithConsole(), applier);
+       this.send(message, allPlayersWithConsole(), applier);
     }
-
+    
     @Override
     public void broadcast(LocalizedMessage message, PlaceholderContext context) {
-        this.send(message, allPlayersWithConsole(), context);
+       this.send(message, allPlayersWithConsole(), context);
     }
-
+    
     @Override
     public void broadcast(LocalizedMessage message, Prefixed prefixed) {
-        this.send(message, prefixed, allPlayersWithConsole());
+       this.send(message, prefixed, allPlayersWithConsole());
     }
-
+    
     @Override
     public void broadcast(LocalizedMessage message, Prefixed prefixed, PlaceholderApplier applier) {
-        this.send(message, prefixed, allPlayersWithConsole(), applier);
+       this.send(message, prefixed, allPlayersWithConsole(), applier);
     }
-
+    
     @Override
     public void broadcast(LocalizedMessage message, Prefixed prefixed, PlaceholderContext context) {
-        this.send(message, prefixed, allPlayersWithConsole(), context);
+       this.send(message, prefixed, allPlayersWithConsole(), context);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, CommandSender target) {
-        this.send(message, Collections.singleton(target));
+       this.send(message, Collections.singleton(target));
     }
-
+    
     @Override
     public void send(LocalizedMessage message, CommandSender target, PlaceholderApplier applier) {
-        this.send(message, Collections.singleton(target), applier);
+       this.send(message, Collections.singleton(target), applier);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, CommandSender target, PlaceholderContext context) {
-        this.send(message, Collections.singleton(target), context);
+       this.send(message, Collections.singleton(target), context);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Prefixed prefixed, CommandSender target) {
-        this.send(message, prefixed, Collections.singleton(target));
+       this.send(message, prefixed, Collections.singleton(target));
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Prefixed prefixed, CommandSender target, PlaceholderApplier applier) {
-        this.send(message, prefixed, Collections.singleton(target), applier);
+       this.send(message, prefixed, Collections.singleton(target), applier);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Prefixed prefixed, CommandSender target, PlaceholderContext context) {
-        this.send(message, prefixed, Collections.singleton(target), context);
+       this.send(message, prefixed, Collections.singleton(target), context);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Collection<? extends CommandSender> targets) {
-        this.send(message, targets, PlaceholderApplier.empty());
+       this.send(message, targets, PlaceholderApplier.empty());
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Collection<? extends CommandSender> targets,
-                     PlaceholderApplier applier) {
-        PlaceholderContext context = PlaceholderContext.builder().apply(applier).build();
-
-        this.send(message, targets, context);
+                    PlaceholderApplier applier) {
+       PlaceholderContext context = PlaceholderContext.builder().apply(applier).build();
+    
+       this.send(message, targets, context);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Collection<? extends CommandSender> targets,
-                     PlaceholderContext context) {
-        this.sendWithPrefix(message, this.prefix, targets, context);
+                    PlaceholderContext context) {
+       this.sendWithPrefix(message, this.prefix, targets, context);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Prefixed prefixed, Collection<? extends CommandSender> targets) {
-        this.send(message, prefixed, targets, PlaceholderApplier.empty());
+       this.send(message, prefixed, targets, PlaceholderApplier.empty());
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Prefixed prefixed, Collection<? extends CommandSender> targets,
-                     PlaceholderApplier applier) {
-        PlaceholderContext context = PlaceholderContext.builder().apply(applier).build();
-
-        this.sendWithPrefix(message, prefixed, targets, context);
+                    PlaceholderApplier applier) {
+       PlaceholderContext context = PlaceholderContext.builder().apply(applier).build();
+    
+       this.sendWithPrefix(message, prefixed, targets, context);
     }
-
+    
     @Override
     public void send(LocalizedMessage message, Prefixed prefixed, Collection<? extends CommandSender> targets,
-                     PlaceholderContext context) {
-        this.sendWithPrefix(message, prefixed, targets, context);
-    }
+                    PlaceholderContext context) {
+       this.sendWithPrefix(message, prefixed, targets, context);
+    } */
 
-    private void sendWithPrefix(LocalizedMessage message,
-                                @Nullable Prefixed prefixed,
-                                Collection<? extends CommandSender> targets,
-                                PlaceholderContext context) {
+    @Override
+    public void dispatch(MessageDispatchRequest request) {
+        LocalizedMessage message = request.message();
         if (!message.isEnabled()) return;
+
+        Collection<? extends CommandSender> targets = request.targets();
         if (targets.isEmpty()) return;
 
-        String prefix = prefixed == null ? null : prefixed.getPrefix();
-        MessageData data = MessageData.of(message, context, prefix);
+        String prefixToUse = request.resolvePrefix(this.prefix);
+        PlaceholderContext context = request.context();
+        MessageData data = MessageData.of(message, context, prefixToUse);
 
         NightComponent chatMessageComponent = data.chatMessage();
         NightComponent titleComponent = data.title();
