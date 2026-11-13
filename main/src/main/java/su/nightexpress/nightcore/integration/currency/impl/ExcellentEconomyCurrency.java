@@ -81,11 +81,11 @@ public class ExcellentEconomyCurrency extends AbstractCurrency {
         return this.currency().map(currency -> currency.floorIfNeeded(amount)).orElse(amount);
     }
 
-    @Override
+    /* @Override
     @NonNull
     public String formatValue(double amount) {
         return this.currency().map(currency -> currency.formatValue(amount)).orElse(String.valueOf(amount));
-    }
+    } */
 
     @Override
     @NonNull

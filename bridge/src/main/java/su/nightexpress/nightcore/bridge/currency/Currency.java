@@ -1,5 +1,7 @@
 package su.nightexpress.nightcore.bridge.currency;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
@@ -7,6 +9,9 @@ import java.util.function.UnaryOperator;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
+
+import su.nightexpress.nightcore.util.number.NumberFormatStrategy;
+import su.nightexpress.nightcore.util.number.NumberFormats;
 
 @NullMarked
 public interface Currency {
@@ -17,11 +22,43 @@ public interface Currency {
 
     double floorIfNeeded(double amount);
 
-    String formatValue(double amount);
+    //String formatValue(double amount);
 
     String format(double amount);
 
     String applyFormat(String format, double amount);
+
+    default NumberFormatStrategy getFormatStrategy() {
+        return NumberFormats.getDefaultStrategy();
+    }
+
+    default int getDecimalScale() {
+        return this.canHandleDecimals() ? 2 : 0;
+    }
+
+    default BigDecimal rounded(BigDecimal value) {
+        if (!this.canHandleDecimals()) {
+            return value.setScale(0, RoundingMode.FLOOR);
+        }
+        return value.setScale(this.getDecimalScale(), RoundingMode.FLOOR).stripTrailingZeros();
+    }
+
+    default BigDecimal rounded(double value) {
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            return BigDecimal.ZERO;
+        }
+        return this.rounded(BigDecimal.valueOf(value));
+    }
+
+    default String formatValue(BigDecimal value) {
+        BigDecimal normalized = this.rounded(value);
+        return this.getFormatStrategy().format(normalized);
+    }
+
+    default String formatValue(double value) {
+        BigDecimal normalized = this.rounded(value);
+        return this.getFormatStrategy().format(normalized);
+    }
 
     @Deprecated(forRemoval = true)
     default double getBalance(Player player) {
