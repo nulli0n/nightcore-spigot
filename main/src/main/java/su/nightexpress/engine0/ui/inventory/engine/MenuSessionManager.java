@@ -103,6 +103,10 @@ public class MenuSessionManager {
         if (currentViewer == null) {
             currentViewer = new InventoryViewer<>(viewContext, currentView);
         }
+        else {
+            // Update viewer's inventory with the newly created or refreshed InventoryView
+            currentViewer.setView(currentView);
+        }
 
         return currentViewer;
     }
