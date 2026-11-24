@@ -58,7 +58,8 @@ public class LiteralNodeBuilder extends ExecutableNodeBuilder<LiteralNode, Liter
     @Override
     @NonNull
     public LiteralNode build() {
-        LiteralNode result = new LiteralNode(this.name, this.description, this.permission, this.requirements, this.executor);
+        LiteralNode result = new LiteralNode(this.name, this.description.get(), this.permission, this.requirements,
+            this.executor);
 
         List<CommandNode> args = new ArrayList<>();
         args.addAll(this.arguments);

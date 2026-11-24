@@ -31,7 +31,8 @@ public class HubNodeBuilder extends ExecutableNodeBuilder<HubNode, HubNodeBuilde
     @Override
     @NonNull
     public HubNode build() {
-        HubNode result = new HubNode(this.name, this.description, this.permission, this.requirements, this.executor, this.localizedName, this.useHelpCommand);
+        HubNode result = new HubNode(this.name, this.description.get(), this.permission, this.requirements,
+            this.executor, this.localizedName, this.useHelpCommand);
 
         this.branches.forEach(result::addBranch);
 

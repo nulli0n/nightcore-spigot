@@ -1,53 +1,61 @@
 package su.nightexpress.nightcore.commands.builder;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import su.nightexpress.engine0.locale.LocaleKey;
+import su.nightexpress.engine0.locale.type.LocalizedLabel;
+import su.nightexpress.engine0.text.StringReference;
 import su.nightexpress.nightcore.commands.NodeExecutor;
 import su.nightexpress.nightcore.commands.tree.ExecutableNode;
 import su.nightexpress.nightcore.locale.entry.TextLocale;
 
+@NullMarked
 public abstract class ExecutableNodeBuilder<N extends ExecutableNode, B extends ExecutableNodeBuilder<N, B>> extends NodeBuilder<B> {
 
     protected final String name;
 
-    protected String       description;
-    protected NodeExecutor executor;
+    protected StringReference        description;
+    protected @Nullable NodeExecutor executor;
 
-    protected ExecutableNodeBuilder(@NonNull String name) {
+    protected ExecutableNodeBuilder(String name) {
+        super();
         this.name = name;
-        this.description = "";
+        this.description = () -> "";
     }
 
     @Override
-    @NonNull
-    protected abstract B getThis();
+    protected abstract @NonNull B getThis();
 
-    @NonNull
-    public abstract N build();
+    public abstract @NonNull N build();
 
-    @NonNull
-    public B description(@NonNull TextLocale locale) {
+    public @NonNull B description(TextLocale locale) {
         return this.description(locale.text());
     }
 
-    @NonNull
-    public B description(@NonNull String description) {
-        this.description = description;
+    public @NonNull B description(LocaleKey<LocalizedLabel> key) {
+        return this.description(key.get());
+    }
+
+    public @NonNull B description(StringReference ref) {
+        this.description = ref;
         return this.getThis();
     }
 
-    @NonNull
-    public B executes(@Nullable NodeExecutor executor) {
+    public @NonNull B description(String description) {
+        return this.description(StringReference.of(description));
+    }
+
+    public @NonNull B executes(@Nullable NodeExecutor executor) {
         this.executor = executor;
         return this.getThis();
     }
 
-    @NonNull
-    public NodeExecutor getExecutor() {
+    public @Nullable NodeExecutor getExecutor() {
         return this.executor;
     }
 
-    @NonNull
     public String getName() {
         return this.name;
     }
