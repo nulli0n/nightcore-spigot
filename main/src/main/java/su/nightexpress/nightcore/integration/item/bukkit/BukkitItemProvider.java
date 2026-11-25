@@ -28,7 +28,7 @@ public class BukkitItemProvider implements ItemProvider<ItemSnbtData> {
     }
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         return true;
     }
 

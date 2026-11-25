@@ -27,7 +27,7 @@ public class NexoItemProvider extends AbstractIdentifiableProvider {
     }
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         return NexoItems.idFromItem(itemStack) != null;
     }
 

@@ -17,7 +17,7 @@ import su.nightexpress.nightcore.util.Plugins;
 public class CraftEngineItemProvider extends AbstractIdentifiableProvider {
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         return CraftEngineItems.isCustomItem(itemStack);
     }
 

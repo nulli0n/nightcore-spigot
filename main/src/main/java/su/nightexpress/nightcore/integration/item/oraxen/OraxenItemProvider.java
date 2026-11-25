@@ -21,7 +21,7 @@ public class OraxenItemProvider extends AbstractIdentifiableProvider {
     }
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         return OraxenItems.getIdByItem(itemStack) != null;
     }
 

@@ -53,10 +53,24 @@ public interface ItemProvider<D extends ItemData> {
     /**
      * Checks whether the given ItemStack is produced by this item provider.
      * 
+     * @deprecated Use {@link #canHandle(ItemStack)} instead to check if this item provider can handle the given
+     *             ItemStack.
+     * 
      * @param itemStack the ItemStack to check
      * @return true if the ItemStack is produced by this item provider, false otherwise
      */
-    boolean isProducedBy(ItemStack itemStack);
+    @Deprecated
+    default boolean isProducedBy(ItemStack itemStack) {
+        return this.canHandle(itemStack);
+    }
+
+    /**
+     * Checks whether this item provider can handle the given ItemStack.
+     * 
+     * @param itemStack the ItemStack to check
+     * @return true if the item provider can handle the ItemStack, false otherwise
+     */
+    boolean canHandle(ItemStack itemStack);
 
     /**
      * Extracts the data (e.g., ID and quantity) from the given ItemStack.

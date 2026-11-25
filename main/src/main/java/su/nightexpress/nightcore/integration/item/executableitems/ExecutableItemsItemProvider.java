@@ -27,7 +27,7 @@ public class ExecutableItemsItemProvider extends AbstractIdentifiableProvider {
     }
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         return ExecutableItemsAPI.getExecutableItemsManager()
             .getExecutableItem(itemStack)
             .isPresent();

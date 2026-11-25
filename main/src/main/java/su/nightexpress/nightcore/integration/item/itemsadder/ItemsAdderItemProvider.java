@@ -25,7 +25,7 @@ public class ItemsAdderItemProvider extends AbstractIdentifiableProvider {
     }
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         return CustomStack.byItemStack(itemStack) != null;
     }
 

@@ -28,7 +28,7 @@ public class MMOItemsItemProvider extends AbstractIdentifiableProvider {
     }
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         return getItemId(itemStack) != null;
     }
 

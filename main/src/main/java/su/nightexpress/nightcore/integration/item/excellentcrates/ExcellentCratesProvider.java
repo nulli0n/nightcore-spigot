@@ -30,7 +30,7 @@ public class ExcellentCratesProvider implements ItemProvider<ECratesItemContext>
     }
 
     @Override
-    public boolean isProducedBy(ItemStack itemStack) {
+    public boolean canHandle(ItemStack itemStack) {
         ExcellentCratesAPI api = ExcellentCratesAPIService.resolve();
         if (api == null) {
             return false;

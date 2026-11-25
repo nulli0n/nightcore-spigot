@@ -5,8 +5,10 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import su.nightexpress.nightcore.integration.item.data.ItemData;
+
 @NullMarked
-public class ItemStackDefinition implements ItemStackTemplate {
+public class ItemStackDefinition implements ItemStackTemplate, ItemData {
 
     private final Material material;
     private final int      amount;
@@ -33,6 +35,11 @@ public class ItemStackDefinition implements ItemStackTemplate {
 
     public Material getMaterial() {
         return this.material;
+    }
+
+    @Override
+    public int amount() {
+        return this.getAmount();
     }
 
     public int getAmount() {

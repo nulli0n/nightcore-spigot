@@ -41,7 +41,15 @@ public final class AdaptedItem implements ItemStackTemplate {
         return this.entry.createItem();
     }
 
+    @Deprecated
+    /**
+     * @deprecated Use {@link #matches(ItemStack)} instead.
+     */
     public boolean isChildren(ItemStack itemStack) {
+        return this.matches(itemStack);
+    }
+
+    public boolean matches(ItemStack itemStack) {
         return this.entry.matches(itemStack);
     }
 
