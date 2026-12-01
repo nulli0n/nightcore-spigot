@@ -14,7 +14,6 @@ import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.integration.item.ItemBridge;
 import su.nightexpress.nightcore.integration.item.ItemBridgeProvider;
 import su.nightexpress.nightcore.integration.item.ItemProvider;
-import su.nightexpress.nightcore.integration.item.bukkit.BukkitItemProvider;
 import su.nightexpress.nightcore.integration.item.codec.AdaptedItemCodec;
 import su.nightexpress.nightcore.integration.item.craftengine.CraftEngineItemProvider;
 import su.nightexpress.nightcore.integration.item.data.ItemData;
@@ -98,8 +97,6 @@ public class CoreManager extends AbstractManager<NightCore> {
         ConfigCodecs.register(ItemSnbtData.class, ItemSnbtDataCodec.INSTANCE);
         ConfigCodecs.register(ItemIdData.class, ItemIdDataCodec.INSTANCE);
         ConfigCodecs.register(AdaptedItem.class, AdaptedItemCodec.INSTANCE);
-
-        ItemBridge.get().register(BukkitItemProvider.INSTANCE);
 
         this.registerForPlugin("ExecutableItems", ExecutableItemsItemProvider::new);
         this.registerForPlugin("ItemsAdder", ItemsAdderItemProvider::new);
