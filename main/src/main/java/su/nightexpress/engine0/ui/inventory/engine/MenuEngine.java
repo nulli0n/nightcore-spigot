@@ -60,6 +60,22 @@ public class MenuEngine {
             });
     }
 
+    public ActionResult refreshMenu(Player player) {
+        InventoryViewer<?> viewer = this.sessionManager.getSession(player);
+        if (viewer == null) return ActionResult.fail(EngineLang.MESSAGE_UI_NO_CURRENT_MENU);
+
+        return this.refreshMenu(viewer);
+    }
+
+    public <T extends MenuContext> ActionResult refreshMenu(InventoryViewer<T> viewer) {
+        Menu<T> menu = viewer.getContext().getMenu();
+        T context = viewer.getContext().getMenuContext();
+
+        viewer.getContext().setRefreshRequired(true);
+
+        return this.openMenu(viewer.getPlayer(), menu, context);
+    }
+
     public <T extends MenuContext> ActionResult openMenu(Player player, MenuKey<T> key, T context) {
         Menu<T> menu = this.registry.get(key);
         if (menu == null) {

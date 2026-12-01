@@ -11,7 +11,6 @@ import su.nightexpress.engine0.ui.inventory.engine.MenuEngine;
 import su.nightexpress.engine0.ui.inventory.registry.MenuKey;
 import su.nightexpress.engine0.ui.inventory.registry.MenuRegistry;
 import su.nightexpress.engine0.ui.inventory.viewer.InventoryViewer;
-import su.nightexpress.engine0.ui.inventory.viewer.ViewerContext;
 import su.nightexpress.nightcore.core.config.EngineLang;
 import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;
@@ -63,9 +62,13 @@ public class StandardCoreUIService implements CoreUIService {
     }
 
     @Override
+    public ActionResult refreshMenu(Player player) {
+        return this.menuEngine.refreshMenu(player);
+    }
+
+    @Override
     public <T extends MenuContext> ActionResult refreshMenu(InventoryViewer<T> viewer) {
-        ViewerContext<T> ctx = viewer.getContext();
-        return this.openMenu(viewer.getPlayer(), ctx.getMenu(), ctx.getMenuContext());
+        return this.menuEngine.refreshMenu(viewer);
     }
 
     @Override
