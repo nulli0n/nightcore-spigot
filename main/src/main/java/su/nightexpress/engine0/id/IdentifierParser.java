@@ -13,8 +13,9 @@ public final class IdentifierParser {
     }
 
     public static Optional<Identifier> parse(String input) {
-        if (IdentifierValidator.isValid(input)) {
-            return Optional.of(new Identifier(input));
+        String lower = LowerCase.internal(input);
+        if (IdentifierValidator.isValid(lower)) {
+            return Optional.of(new Identifier(lower));
         }
         return Optional.empty();
     }
