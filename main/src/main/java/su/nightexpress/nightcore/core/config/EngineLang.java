@@ -18,11 +18,17 @@ public final class EngineLang {
     public static final LocaleNamespace NAMESPACE = new LocaleNamespace("");
 
     public static final LocaleNamespace MESSAGES = NAMESPACE.sub("messages").inFile(LocaleFiles.MESSAGES);
-    public static final LocaleNamespace UI       = NAMESPACE.sub("ui").inFile(LocaleFiles.MENUS);
+    public static final LocaleNamespace UI       = NAMESPACE.sub("ui").inFile(LocaleFiles.UI);
 
     public static final LocaleKey<LocalizedMessage> MESSAGE_UI_DIALOG_NOT_FOUND = MESSAGES.register(
         "ui.dialog.not_found", LocalizedMessages.chat(
             "Dialog " + TagWrappers.RED.wrap(CommonPlaceholders.GENERIC_VALUE) + " not found."
+        )
+    );
+
+    public static final LocaleKey<LocalizedMessage> MESSAGE_UI_NO_CURRENT_MENU = MESSAGES.register(
+        "ui.menu.no_current", LocalizedMessages.chat(
+            "No menu opened."
         )
     );
 
