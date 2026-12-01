@@ -18,11 +18,13 @@ public class LocalizedMessageCodec implements ConfigCodec<LocalizedMessage> {
 
     public static final LocalizedMessageCodec INSTANCE = new LocalizedMessageCodec();
 
+    private static final int SINGLE_MESSAGE = 1;
+
     @Override
     public LocalizedMessage read(FileConfig config, String path) throws CodecReadException {
         if (config.isConfigurationSection(path)) {
-            boolean enabled = config.getOrSet(path + ".enabled", ConfigCodecs.BOOLEAN, true);
-            boolean allowPrefix = config.getOrSet(path + ".allow_prefix", ConfigCodecs.BOOLEAN, true);
+            boolean enabled = config.getOr(path + ".enabled", ConfigCodecs.BOOLEAN, true);
+            boolean allowPrefix = config.getOr(path + ".allow_prefix", ConfigCodecs.BOOLEAN, true);
             NightSound sound = config.get(path + ".sound", ConfigCodecs.NIGHT_SOUND);
 
             List<String> chatMessages = config.get(path + ".message", ConfigCodecs.STRING_LIST);
@@ -56,11 +58,24 @@ public class LocalizedMessageCodec implements ConfigCodec<LocalizedMessage> {
     public void write(FileConfig config, String path, LocalizedMessage value) {
         config.remove(path);
 
-        config.set(path + ".enabled", value.isEnabled());
-        config.set(path + ".allow_prefix", value.isAllowPrefix());
+        if (!value.isEnabled()) {
+            config.set(path + ".enabled", value.isEnabled());
+        }
+        if (!value.isAllowPrefix()) {
+            config.set(path + ".allow_prefix", value.isAllowPrefix());
+        }
         config.set(path + ".sound", ConfigCodecs.NIGHT_SOUND, value.getSound());
 
-        config.set(path + ".message", value.getChatMessages());
+        List<String> chatMessages = value.getChatMessages();
+        if (chatMessages != null) {
+            if (chatMessages.size() == SINGLE_MESSAGE) {
+                config.set(path, ConfigCodecs.STRING, chatMessages.getFirst());
+            }
+            else if (!chatMessages.isEmpty()) {
+                config.set(path + ".message", ConfigCodecs.STRING_LIST, chatMessages);
+            }
+        }
+
         config.set(path + ".action_bar", value.getActionBarMessage());
         config.set(path + ".title", BukkitTitleCodec.INSTANCE, value.getTitle());
     }
