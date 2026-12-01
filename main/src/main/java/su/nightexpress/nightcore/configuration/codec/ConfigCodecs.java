@@ -1,5 +1,6 @@
 package su.nightexpress.nightcore.configuration.codec;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -39,6 +40,7 @@ import su.nightexpress.nightcore.bridge.reflect.TypeReference;
 import su.nightexpress.nightcore.bridge.wrap.NightSound;
 import su.nightexpress.nightcore.config.FileConfig;
 import su.nightexpress.nightcore.configuration.ConfigType;
+import su.nightexpress.nightcore.configuration.codec.core.BigDecimalCodec;
 import su.nightexpress.nightcore.configuration.codec.core.IntArrayCodec;
 import su.nightexpress.nightcore.configuration.codec.core.ItemStackDefinitionCodec;
 import su.nightexpress.nightcore.configuration.codec.core.ItemStackTemplateCodec;
@@ -107,8 +109,9 @@ public class ConfigCodecs {
 
     public static final ConfigType<Boolean> BOOLEAN = ConfigType.of(FileConfig::getBoolean);
 
-    public static final ConfigType<Integer> INT       = ConfigType.of(FileConfig::getInt);
-    public static final ConfigCodec<int[]>  INT_ARRAY = new IntArrayCodec();
+    public static final ConfigType<Integer>     INT         = ConfigType.of(FileConfig::getInt);
+    public static final ConfigCodec<int[]>      INT_ARRAY   = new IntArrayCodec();
+    public static final ConfigCodec<BigDecimal> BIG_DECIMAL = BigDecimalCodec.INSTANCE;
 
     public static final ConfigType<Double>   DOUBLE       = ConfigType.of(FileConfig::getDouble);
     public static final ConfigType<double[]> DOUBLE_ARRAY = ConfigType.of(FileConfig::getDoubleArray,
