@@ -98,6 +98,7 @@ public class MenuSessionManager {
 
         if (currentView == null || viewContext.isRefreshRequired()) {
             currentView = this.createView(player, menu, viewContext);
+            viewContext.setRefreshRequired(false);
         }
 
         if (currentViewer == null) {
