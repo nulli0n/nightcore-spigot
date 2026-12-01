@@ -1,10 +1,11 @@
 package su.nightexpress.nightcore.db.column;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.nightcore.db.config.DatabaseType;
 
 @FunctionalInterface
+@NullMarked
 public interface ColumnDataType {
 
     ColumnDataType BOOLEAN     = type -> type == DatabaseType.SQLITE ? "INTEGER" : "TINYINT(1)";
@@ -19,18 +20,24 @@ public interface ColumnDataType {
     ColumnDataType UUID        = type -> type == DatabaseType.SQLITE ? "TEXT" : "VARCHAR(36)";
     ColumnDataType TIMESTAMP   = type -> "TIMESTAMP(6) NOT NULL";
 
-    @NonNull
+    static ColumnDataType decimal(int precision, int scale) {
+        if (precision <= 0 || scale < 0 || scale > precision) {
+            throw new IllegalArgumentException("Invalid decimal precision/scale: " + precision + ", " + scale);
+        }
+
+        // SQLite has no native DECIMAL type, store it as TEXT.
+        return type -> type == DatabaseType.SQLITE ? "TEXT" : "DECIMAL(" + precision + "," + scale + ")";
+    }
+
     static ColumnDataType string(int length) {
         if (length <= 0) throw new IllegalArgumentException("Length must be > 0");
 
         return type -> type == DatabaseType.SQLITE ? "TEXT" : "VARCHAR(" + length + ") CHARACTER SET utf8mb4";
     }
 
-    @NonNull
-    String toSql(@NonNull DatabaseType type);
+    String toSql(DatabaseType type);
 
-    @NonNull
-    default String toSql(@NonNull DatabaseType type, @NonNull NullOption nullOption) {
+    default String toSql(DatabaseType type, NullOption nullOption) {
         String sql = this.toSql(type);
         return nullOption == NullOption.NULLABLE ? sql : sql + " NOT NULL";
     }
