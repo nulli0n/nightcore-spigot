@@ -10,6 +10,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import su.nightexpress.engine0.service.PluginAPI;
 import su.nightexpress.nightcore.db.column.Column;
 import su.nightexpress.nightcore.db.config.DatabaseConfig;
 import su.nightexpress.nightcore.db.config.DatabaseType;
@@ -23,7 +24,7 @@ import su.nightexpress.nightcore.db.statement.type.BatchStatement;
 import su.nightexpress.nightcore.db.table.Table;
 
 @NullMarked
-public interface DatabaseClient {
+public interface DatabaseClient extends PluginAPI {
 
     DatabaseConfig getConfig();
 
