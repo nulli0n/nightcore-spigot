@@ -1,31 +1,31 @@
 package su.nightexpress.engine0.locale.controller;
 
+import java.util.function.Supplier;
+
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine0.component.BasePluginComponent;
 import su.nightexpress.engine0.locale.LocaleIOService;
 import su.nightexpress.engine0.locale.LocaleRegistry;
-import su.nightexpress.engine0.locale.settings.LocaleSettings;
-import su.nightexpress.engine0.settings.ReadOnlySettings;
 import su.nightexpress.nightcore.NightCorePlugin;
 
 @NullMarked
 public class LocaleLoadController extends BasePluginComponent {
 
-    private final NightCorePlugin                  plugin;
-    private final LocaleIOService                  ioService;
-    private final LocaleRegistry                   registry;
-    private final ReadOnlySettings<LocaleSettings> settings;
+    private final NightCorePlugin  plugin;
+    private final LocaleIOService  ioService;
+    private final LocaleRegistry   registry;
+    private final Supplier<String> localeSetting;
 
     public LocaleLoadController(NightCorePlugin plugin,
                                 LocaleIOService ioService,
                                 LocaleRegistry registry,
-                                ReadOnlySettings<LocaleSettings> settings) {
+                                Supplier<String> localeSetting) {
         super();
         this.plugin = plugin;
         this.ioService = ioService;
         this.registry = registry;
-        this.settings = settings;
+        this.localeSetting = localeSetting;
     }
 
     @Override
@@ -44,7 +44,7 @@ public class LocaleLoadController extends BasePluginComponent {
     }
 
     private void loadLocale() {
-        String language = this.settings.get().getLanguage();
+        String language = this.localeSetting.get();
 
         this.plugin.extractResources("lang", this.ioService.getLocaleDir());
 
