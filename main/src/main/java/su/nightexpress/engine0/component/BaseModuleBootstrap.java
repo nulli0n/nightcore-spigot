@@ -3,14 +3,13 @@ package su.nightexpress.engine0.component;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine0.bootstrap.ModuleBridge;
 import su.nightexpress.engine0.service.ServiceRegistry;
 
 @NullMarked
-public abstract class BaseModuleBootstrap<D extends EngineDependencies> implements ModuleBootstrap<D> {
+public abstract class BaseModuleBootstrap implements ModuleBootstrap {
 
     private final List<PluginComponent> bootComponents;
     protected final ModuleBridge        bridge;
@@ -33,11 +32,11 @@ public abstract class BaseModuleBootstrap<D extends EngineDependencies> implemen
     }
 
     @Override
-    public final ComponentBundle onResolve(ServiceRegistry services, @NonNull D dependencies) {
+    public final ComponentBundle onResolve(ServiceRegistry services) {
 
         this.bridge.executeHooks(services);
 
-        ComponentBundle bundle = this.buildComponent(services, dependencies);
+        ComponentBundle bundle = this.buildComponent(services);
 
         this.bootComponents.forEach(bundle::addComponent);
         this.bootComponents.clear();
@@ -45,5 +44,5 @@ public abstract class BaseModuleBootstrap<D extends EngineDependencies> implemen
         return bundle;
     }
 
-    protected abstract ComponentBundle buildComponent(ServiceRegistry services, @NonNull D dependencies);
+    protected abstract ComponentBundle buildComponent(ServiceRegistry services);
 }
