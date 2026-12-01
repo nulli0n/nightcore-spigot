@@ -1,6 +1,7 @@
 package su.nightexpress.nightcore.ui.dialog;
 
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.jspecify.annotations.NonNull;
@@ -34,6 +35,11 @@ public class DialogWatcher extends AbstractManager<NightCore> implements DialogC
             HandlerList.unregisterAll(this.listener);
             this.listener = null;
         }
+    }
+
+    @Override
+    public boolean shouldHandle(@NonNull Player player, @NonNull NamespacedKey identifier) {
+        return Dialogs.isInDialog(player) && DialogKeys.isRightNamespace(identifier);
     }
 
     @Override
