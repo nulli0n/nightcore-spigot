@@ -16,6 +16,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jspecify.annotations.NonNull;
 
+import su.nightexpress.engine0.service.PluginAPI;
 import su.nightexpress.nightcore.NightCore;
 import su.nightexpress.nightcore.config.FileConfig;
 import su.nightexpress.nightcore.db.AbstractDatabaseManager;
@@ -26,7 +27,7 @@ import su.nightexpress.nightcore.db.statement.template.SelectStatement;
 import su.nightexpress.nightcore.db.table.Table;
 import su.nightexpress.nightcore.util.Players;
 
-public class UserDataManager extends AbstractBaseDataManager<UserData> {
+public class UserDataManager extends AbstractBaseDataManager<UserData> implements PluginAPI {
 
     private final AbstractDatabaseManager<?> database;
     private final UserDataCache              cache;

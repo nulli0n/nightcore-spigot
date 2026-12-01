@@ -7,6 +7,7 @@ import su.nightexpress.nightcore.NightCorePlugin;
 import su.nightexpress.nightcore.userdata.UserDataManager;
 
 @NullMarked
+@Deprecated
 public interface EngineDependencies {
 
     NightCorePlugin plugin();

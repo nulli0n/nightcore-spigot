@@ -3,7 +3,7 @@ package su.nightexpress.nightcore.db.config;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.nightcore.NightPlugin;
 import su.nightexpress.nightcore.config.ConfigValue;
@@ -12,6 +12,7 @@ import su.nightexpress.nightcore.config.Writeable;
 import su.nightexpress.nightcore.configuration.ConfigTypes;
 import su.nightexpress.nightcore.util.StringUtil;
 
+@NullMarked
 public class DatabaseConfig implements Writeable {
 
     public static final String DEF_FILE_NAME = "data.db";
@@ -21,8 +22,11 @@ public class DatabaseConfig implements Writeable {
     private final DatabaseType databaseType;
     private final String       tablePrefix;
     private final long         maxLifetime;
-    private final boolean      purgeEnabled;
-    private final int          purgePeriod;
+
+    @Deprecated(since = "2.17.0", forRemoval = true)
+    private final boolean purgeEnabled;
+    @Deprecated(since = "2.17.0", forRemoval = true)
+    private final int     purgePeriod;
 
     private final String username;
     private final String password;
@@ -34,23 +38,21 @@ public class DatabaseConfig implements Writeable {
 
     private final String serverId;
 
-    public DatabaseConfig(
-                          int syncInterval,
-                          @NonNull DatabaseType databaseType,
-                          @NonNull String tablePrefix,
+    public DatabaseConfig(int syncInterval,
+                          DatabaseType databaseType,
+                          String tablePrefix,
                           long maxLifetime,
                           boolean purgeEnabled,
                           int purgePeriod,
 
-                          @NonNull String username,
-                          @NonNull String password,
-                          @NonNull String host,
-                          @NonNull String database,
-                          @NonNull String urlOptions,
+                          String username,
+                          String password,
+                          String host,
+                          String database,
+                          String urlOptions,
 
-                          @NonNull String filename,
-                          @NonNull String serverId
-    ) {
+                          String filename,
+                          String serverId) {
         this.syncInterval = syncInterval;
         this.databaseType = databaseType;
         this.tablePrefix = tablePrefix;
@@ -68,8 +70,8 @@ public class DatabaseConfig implements Writeable {
         this.serverId = serverId;
     }
 
-    @NonNull
-    public static DatabaseConfig read(@NonNull NightPlugin plugin) {
+
+    public static DatabaseConfig read(NightPlugin plugin) {
         String defPrefix = StringUtil.lowerCaseUnderscore(plugin.getName());
 
         FileConfig config = plugin.getConfig();
@@ -88,14 +90,14 @@ public class DatabaseConfig implements Writeable {
         return read(engineConf, defPrefix);
     }
 
-    @NonNull
-    public static DatabaseConfig read(@NonNull FileConfig config, @NonNull String defaultPrefix) {
+
+    public static DatabaseConfig read(FileConfig config, String defaultPrefix) {
         return read(config, DEF_PATH, defaultPrefix, DEF_FILE_NAME);
     }
 
-    @NonNull
-    public static DatabaseConfig read(@NonNull FileConfig config, @NonNull String path, @NonNull String defaultPrefix,
-                                      @NonNull String defFileName) {
+
+    public static DatabaseConfig read(FileConfig config, String path, String defaultPrefix,
+                                      String defFileName) {
         DatabaseType databaseType = ConfigValue.create(path + ".Type", DatabaseType.class, DatabaseType.SQLITE,
             "Sets database type.",
             "Available values: " + String.join(",", Stream.of(DatabaseType.values()).map(Enum::name).toList()))
@@ -171,7 +173,7 @@ public class DatabaseConfig implements Writeable {
     }
 
     @Override
-    public void write(@NonNull FileConfig config, @NonNull String path) {
+    public void write(FileConfig config, String path) {
         config.set(path + ".Type", this.databaseType.name());
         config.set(path + ".Sync_Interval", this.syncInterval);
         config.set(path + ".Max_Lifetime", this.maxLifetime);
@@ -187,12 +189,12 @@ public class DatabaseConfig implements Writeable {
         config.set(path + ".Purge.For_Period", this.purgePeriod);
     }
 
-    @NonNull
+
     public DatabaseType getStorageType() {
         return databaseType;
     }
 
-    @NonNull
+
     public String getTablePrefix() {
         return tablePrefix;
     }
@@ -213,37 +215,37 @@ public class DatabaseConfig implements Writeable {
         return purgePeriod;
     }
 
-    @NonNull
+
     public String getUsername() {
         return username;
     }
 
-    @NonNull
+
     public String getPassword() {
         return password;
     }
 
-    @NonNull
+
     public String getHost() {
         return host;
     }
 
-    @NonNull
+
     public String getDatabase() {
         return database;
     }
 
-    @NonNull
+
     public String getUrlOptions() {
         return urlOptions;
     }
 
-    @NonNull
+
     public String getFilename() {
         return filename;
     }
 
-    public @NonNull String getServerId() {
+    public String getServerId() {
         return this.serverId;
     }
 }
