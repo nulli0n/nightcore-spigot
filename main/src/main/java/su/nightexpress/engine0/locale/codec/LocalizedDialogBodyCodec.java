@@ -19,12 +19,14 @@ public class LocalizedDialogBodyCodec implements ConfigCodec<LocalizedDialogBody
 
     @Override
     public LocalizedDialogBody read(FileConfig config, String path) throws CodecReadException {
-        String content = config.get(path, ConfigCodecs.STRING);
-        if (content == null) {
-            List<String> contentList = config.get(path, ConfigCodecs.STRING_LIST);
-            if (contentList != null && !contentList.isEmpty()) {
-                content = String.join("\n", contentList);
-            }
+        String content;
+
+        List<String> contentList = config.get(path, ConfigCodecs.STRING_LIST);
+        if (contentList != null && !contentList.isEmpty()) {
+            content = String.join("\n", contentList);
+        }
+        else {
+            content = config.get(path, ConfigCodecs.STRING);
         }
 
         if (content == null) {
