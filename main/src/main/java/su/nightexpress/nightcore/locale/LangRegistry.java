@@ -92,10 +92,10 @@ public class LangRegistry extends SimpleManager<NightPlugin> {
         if (this.config != null) {
             loadEntries(langClass, this.plugin, this.config);
         }
-        else {
+        /* else {
             this.plugin.warn("Lang Container " + langClass.getSimpleName() +
                 " is not injected due to be out of the #enable() phase.");
-        }
+        } */
     }
 
     public void loadLocale() {
