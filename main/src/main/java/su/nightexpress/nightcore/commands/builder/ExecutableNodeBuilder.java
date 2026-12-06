@@ -4,9 +4,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine0.locale.LocaleKey;
-import su.nightexpress.engine0.locale.type.LocalizedLabel;
-import su.nightexpress.engine0.text.StringReference;
+import su.nightexpress.engine.locale.LocaleKey;
+import su.nightexpress.engine.locale.type.LocalizedLabel;
+import su.nightexpress.engine.text.StringReference;
 import su.nightexpress.nightcore.commands.NodeExecutor;
 import su.nightexpress.nightcore.commands.tree.ExecutableNode;
 import su.nightexpress.nightcore.locale.entry.TextLocale;

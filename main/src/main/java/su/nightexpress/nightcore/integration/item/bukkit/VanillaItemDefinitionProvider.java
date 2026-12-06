@@ -5,7 +5,7 @@ import java.util.Optional;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine0.bukkit.itemstack.ItemStackDefinition;
+import su.nightexpress.engine.bukkit.itemstack.ItemStackDefinition;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 import su.nightexpress.nightcore.configuration.codec.core.ItemStackDefinitionCodec;
 import su.nightexpress.nightcore.integration.item.ItemProvider;

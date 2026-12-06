@@ -3,8 +3,8 @@ package su.nightexpress.nightcore.ui.dialog.build;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine0.locale.LocaleKey;
-import su.nightexpress.engine0.locale.type.LocalizedButton;
+import su.nightexpress.engine.locale.LocaleKey;
+import su.nightexpress.engine.locale.type.LocalizedButton;
 import su.nightexpress.nightcore.bridge.dialog.wrap.button.WrappedActionButton;
 import su.nightexpress.nightcore.core.config.CoreLang;
 import su.nightexpress.nightcore.locale.entry.ButtonLocale;

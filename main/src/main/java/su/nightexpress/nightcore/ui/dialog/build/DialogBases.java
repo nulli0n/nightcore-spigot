@@ -5,8 +5,8 @@ import java.util.List;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine0.locale.LocaleKey;
-import su.nightexpress.engine0.locale.type.LocalizedLabel;
+import su.nightexpress.engine.locale.LocaleKey;
+import su.nightexpress.engine.locale.type.LocalizedLabel;
 import su.nightexpress.nightcore.bridge.dialog.wrap.base.WrappedDialogAfterAction;
 import su.nightexpress.nightcore.bridge.dialog.wrap.base.WrappedDialogBase;
 import su.nightexpress.nightcore.bridge.dialog.wrap.body.WrappedDialogBody;

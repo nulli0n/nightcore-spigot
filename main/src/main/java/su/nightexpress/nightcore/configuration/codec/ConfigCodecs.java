@@ -28,12 +28,12 @@ import org.bukkit.potion.PotionEffectType;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine0.bukkit.itemstack.ItemStackDefinition;
-import su.nightexpress.engine0.bukkit.itemstack.ItemStackTemplate;
-import su.nightexpress.engine0.bukkit.itemstack.composite.CompositeItem;
-import su.nightexpress.engine0.bukkit.itemstack.composite.CompositeItemCodec;
-import su.nightexpress.engine0.bukkit.itemstack.meta.TinyItemMeta;
-import su.nightexpress.engine0.bukkit.itemstack.meta.TinyItemMetaCodec;
+import su.nightexpress.engine.bukkit.itemstack.ItemStackDefinition;
+import su.nightexpress.engine.bukkit.itemstack.ItemStackTemplate;
+import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItem;
+import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItemCodec;
+import su.nightexpress.engine.bukkit.itemstack.meta.TinyItemMeta;
+import su.nightexpress.engine.bukkit.itemstack.meta.TinyItemMetaCodec;
 import su.nightexpress.nightcore.bridge.BukkitKeys;
 import su.nightexpress.nightcore.bridge.key.AdaptedKey;
 import su.nightexpress.nightcore.bridge.reflect.TypeReference;

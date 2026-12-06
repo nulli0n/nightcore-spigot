@@ -3,7 +3,7 @@ package su.nightexpress.nightcore.configuration.codec.core;
 import org.bukkit.Material;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine0.bukkit.itemstack.ItemStackDefinition;
+import su.nightexpress.engine.bukkit.itemstack.ItemStackDefinition;
 import su.nightexpress.nightcore.config.FileConfig;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodecs;
