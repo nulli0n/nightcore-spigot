@@ -19,7 +19,7 @@ public class ECratesItemContextCodec implements ConfigCodec<ECratesItemContext> 
     public ECratesItemContext read(FileConfig config, String path) throws CodecReadException {
         Identifier itemId = config.getOrSet(path + ".item_id", Identifier.class, new Identifier("null"));
         ECratesItemType type = config.getOrSet(path + ".type",
-            ECratesItemType.class,
+            ConfigCodecs.forEnum(ECratesItemType.class),
             ECratesItemType.CRATE
         );
         int amount = config.getOrSet(path + ".amount", ConfigCodecs.INT, 1);
@@ -32,7 +32,7 @@ public class ECratesItemContextCodec implements ConfigCodec<ECratesItemContext> 
     @Override
     public void write(FileConfig config, String path, ECratesItemContext value) {
         config.set(path + ".item_id", value.itemId());
-        config.set(path + ".type", value.type().name());
+        config.set(path + ".type", ConfigCodecs.forEnum(ECratesItemType.class), value.type());
         config.set(path + ".amount", value.amount());
     }
 }
