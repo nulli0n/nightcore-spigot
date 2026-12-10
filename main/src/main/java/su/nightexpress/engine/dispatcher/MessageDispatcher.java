@@ -8,9 +8,10 @@ import su.nightexpress.engine.action.ActionResult;
 import su.nightexpress.engine.locale.LocaleKey;
 import su.nightexpress.engine.locale.type.LocalizedMessage;
 import su.nightexpress.engine.placeholder.PlaceholderApplier;
+import su.nightexpress.engine.service.PluginAPI;
 
 @NullMarked
-public interface MessageDispatcher {
+public interface MessageDispatcher extends PluginAPI {
 
     void dispatch(MessageDispatchRequest request);
 
