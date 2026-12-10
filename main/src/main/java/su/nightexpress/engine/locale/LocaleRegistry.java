@@ -20,12 +20,12 @@ public class LocaleRegistry implements LocaleView, PluginAPI {
     public void registerKeys(Collection<LocaleKey<?>> keys) {
         // Check for duplicate keys before modifying the registry to ensure atomicity
         for (LocaleKey<?> key : keys) {
-            if (this.keysByPath.containsKey(key.getPath())) {
-                throw new IllegalStateException("Locale key is already registered: " + key.getPath());
+            if (this.keysByPath.containsKey(key.fullPath())) {
+                throw new IllegalStateException("Locale key is already registered: " + key.fullPath());
             }
         }
         for (LocaleKey<?> key : keys) {
-            this.keysByPath.put(key.getPath(), key);
+            this.keysByPath.put(key.fullPath(), key);
         }
     }
 
@@ -46,14 +46,14 @@ public class LocaleRegistry implements LocaleView, PluginAPI {
 
     public Map<String, List<LocaleKey<?>>> getRegisteredKeysByFileName() {
         return this.getRegisteredKeys().stream()
-            .collect(Collectors.groupingBy(LocaleKey::getFileName));
+            .collect(Collectors.groupingBy(LocaleKey::fileName));
     }
 
     @SuppressWarnings("unchecked")
     public <T> T get(LocaleKey<T> key) {
         Object value = this.values.get(key);
         if (value == null) {
-            throw new IllegalStateException("Locale key is not registered: " + key.getPath());
+            throw new IllegalStateException("Locale key is not registered: " + key.fullPath());
         }
         return (T) value;
     }
