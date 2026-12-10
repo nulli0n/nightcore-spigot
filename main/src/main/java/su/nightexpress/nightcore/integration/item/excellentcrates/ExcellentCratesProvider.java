@@ -54,7 +54,7 @@ public class ExcellentCratesProvider implements ItemProvider<ECratesItemContext>
         ECratesItemType type = data.type();
         Identifier itemId = data.itemId();
 
-        return switch (type) {
+        Optional<ItemStack> itemStack = switch (type) {
             case CRATE -> {
                 Crate crate = api.getCratesAPI().registry().get(itemId);
                 if (crate == null) {
@@ -76,6 +76,11 @@ public class ExcellentCratesProvider implements ItemProvider<ECratesItemContext>
                 yield keys.getItemAPI().createTaggedItem(key);
             }
         };
+
+        return itemStack.map(stack -> {
+            stack.setAmount(data.amount());
+            return stack;
+        });
     }
 
     @Override
