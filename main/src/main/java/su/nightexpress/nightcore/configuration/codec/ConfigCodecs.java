@@ -72,7 +72,7 @@ public class ConfigCodecs {
         register(ItemStackDefinition.class, ItemStackDefinitionCodec.INSTANCE);
         register(TinyItemMeta.class, TinyItemMetaCodec.INSTANCE);
         register(CompositeItem.class, CompositeItemCodec.INSTANCE);
-        register(ItemStackTemplate.class, ItemStackTemplateCodec.create());
+        register(ItemStackTemplate.class, ITEM_STACK_TEMPLATE);
     }
 
     public static CodecRegistry registry() {
@@ -157,6 +157,8 @@ public class ConfigCodecs {
 
         return BukkitKeys.parse(str).orElse(null);
     }, (config, path, value) -> config.set(path, value == null ? null : value.asString()));
+
+    public static final ConfigCodec<ItemStackTemplate> ITEM_STACK_TEMPLATE = ItemStackTemplateCodec.create();
 
     /**
      * Creates a {@link ConfigType} for any {@link Enum}.
