@@ -31,6 +31,7 @@ public final class DispatchingCodec<T> implements ConfigCodec<T> {
     public void write(FileConfig config, String path, @NonNull T value) {
         for (PolymorphicCodecEntry<T> entry : entries) {
             if (entry.canWrite(value)) {
+                config.remove(path);
                 entry.writeCast(config, path, value);
                 return;
             }
