@@ -34,9 +34,10 @@ import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItem;
 import su.nightexpress.engine.bukkit.itemstack.composite.CompositeItemCodec;
 import su.nightexpress.engine.bukkit.itemstack.meta.TinyItemMeta;
 import su.nightexpress.engine.bukkit.itemstack.meta.TinyItemMetaCodec;
+import su.nightexpress.engine.bukkit.particle.ParticleSpawnOptions;
+import su.nightexpress.engine.bukkit.particle.codec.ParticleSpawnOptionsCodec;
 import su.nightexpress.nightcore.bridge.BukkitKeys;
 import su.nightexpress.nightcore.bridge.key.AdaptedKey;
-import su.nightexpress.nightcore.bridge.reflect.TypeReference;
 import su.nightexpress.nightcore.bridge.wrap.NightSound;
 import su.nightexpress.nightcore.config.FileConfig;
 import su.nightexpress.nightcore.configuration.ConfigType;
@@ -86,19 +87,11 @@ public class ConfigCodecs {
         registry().register(type, codec);
     }
 
-    public static <T> void register(TypeReference<T> typeRef, ConfigCodec<T> codec) {
-        registry().register(typeRef, codec);
-    }
-
     public static <T> @Nullable ConfigCodec<T> getCodec(T object) {
         return registry().get(object);
     }
 
     public static <T> @Nullable ConfigCodec<T> getCodec(Class<T> type) {
-        return registry().get(type);
-    }
-
-    public static <T> @Nullable ConfigCodec<T> getCodec(TypeReference<T> type) {
         return registry().get(type);
     }
 
@@ -159,6 +152,8 @@ public class ConfigCodecs {
     }, (config, path, value) -> config.set(path, value == null ? null : value.asString()));
 
     public static final ConfigCodec<ItemStackTemplate> ITEM_STACK_TEMPLATE = ItemStackTemplateCodec.create();
+
+    public static final ConfigCodec<ParticleSpawnOptions> PARTICLE_SPAWN_OPTIONS = ParticleSpawnOptionsCodec.INSTANCE;
 
     /**
      * Creates a {@link ConfigType} for any {@link Enum}.

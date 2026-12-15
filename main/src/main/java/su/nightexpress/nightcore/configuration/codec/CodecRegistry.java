@@ -8,8 +8,6 @@ import java.util.Map;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.nightcore.bridge.reflect.TypeReference;
-
 @NullMarked
 public class CodecRegistry {
 
@@ -17,11 +15,6 @@ public class CodecRegistry {
 
     public <T> void register(Class<T> type, ConfigCodec<T> codec) {
         this.codecByType.put(type, codec);
-    }
-
-    @Deprecated
-    public <T> void register(TypeReference<T> typeRef, ConfigCodec<T> codec) {
-        this.codecByType.put(typeRef.getType(), codec);
     }
 
     public boolean isRegistered(Type type) {
@@ -38,11 +31,6 @@ public class CodecRegistry {
 
     public <T> @Nullable ConfigCodec<T> get(Class<T> type) {
         return this.resolveCodec(type);
-    }
-
-    @Deprecated
-    public <T> @Nullable ConfigCodec<T> get(TypeReference<T> typeRef) {
-        return this.resolveCodec(typeRef.getType());
     }
 
     @SuppressWarnings("unchecked")
