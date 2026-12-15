@@ -20,6 +20,7 @@ import su.nightexpress.nightcore.core.config.CoreLang;
 import su.nightexpress.nightcore.integration.permission.PermissionBridge;
 import su.nightexpress.nightcore.util.ItemTag;
 import su.nightexpress.nightcore.util.Players;
+import su.nightexpress.nightcore.util.text.night.wrapper.TagWrappers;
 
 public class CoreCommands {
 
@@ -71,8 +72,15 @@ public class CoreCommands {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
         ItemTag tag = ItemTag.of(itemStack); // TODO try catch
 
+        String snbt = tag.getTag();
+
+        String copyEvent = TagWrappers.SHOW_TEXT.with("Click to copy")
+            .wrap(TagWrappers.COPY_TO_CLIPBOARD.with(snbt)
+                .wrap(TagWrappers.GREEN.wrap("[Copy SNBT]")));
+
         player.sendMessage("=".repeat(10) + " DUMP ITEM " + "=".repeat(10));
-        player.sendMessage(tag.getTag());
+        player.sendMessage(snbt);
+        Players.sendMessage(player, copyEvent);
 
         return true;
     }
